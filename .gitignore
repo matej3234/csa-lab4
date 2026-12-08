@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+*.bin
+*.bin.data
+*.bin.lst
+.DS_Store
+.idea/
+.vscode/

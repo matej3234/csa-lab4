@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="630" viewBox="0 0 1250 630" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c00000"/></marker></defs>
+<rect width="1250" height="630" fill="#fff"/>
+<polygon points="60,80 96,103.4 96,186.6 60,210" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="78.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">PC</text>
+<line x1="78.0" y1="230" x2="78.0" y2="212" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="78.0" y="237" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">pc_sel</text>
+<rect x="140" y="125" width="60" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="170.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">PC</text>
+<line x1="170.0" y1="105" x2="170.0" y2="123" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="170.0" y="99" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_pc</text>
+<rect x="270" y="115" width="140" height="60" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="340.0" y="137.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Instruction</text>
+<text x="340.0" y="153.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">memory</text>
+<rect x="500" y="145" width="80" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="540.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">SPEC</text>
+<line x1="540.0" y1="125" x2="540.0" y2="143" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="540.0" y="119" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_spec</text>
+<rect x="500" y="240" width="80" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="540.0" y="260.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">IMM</text>
+<line x1="540.0" y1="220" x2="540.0" y2="238" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="540.0" y="214" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_imm</text>
+<polygon points="500,335 534,345.8 534,384.2 500,395" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="517.0" y="365.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold"></text>
+<line x1="517.0" y1="315" x2="517.0" y2="333" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="517.0" y="309" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">cnt_sel</text>
+<rect x="570" y="345" width="60" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="600.0" y="365.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">CNT</text>
+<line x1="600.0" y1="325" x2="600.0" y2="343" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="600.0" y="319" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_cnt</text>
+<rect x="760" y="60" width="120" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="820.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Opcode map</text>
+<rect x="760" y="140" width="120" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="820.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Mode map</text>
+<line x1="820.0" y1="120" x2="820.0" y2="138" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="820.0" y="114" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">role</text>
+<polygon points="930,60 966,92.4 966,207.6 930,240" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="948.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold"></text>
+<line x1="948.0" y1="40" x2="948.0" y2="58" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="948.0" y="34" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">mupc_sel</text>
+<rect x="1000" y="130" width="60" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1030.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">μPC</text>
+<line x1="1030.0" y1="110" x2="1030.0" y2="128" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="1030.0" y="104" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_mupc</text>
+<rect x="860" y="209" width="50" height="26" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="885.0" y="222.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">μRET</text>
+<line x1="885.0" y1="255" x2="885.0" y2="237" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="885.0" y="262" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_ret</text>
+<rect x="960" y="380" width="200" height="80" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1060.0" y="412.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Microcode memory</text>
+<text x="1060.0" y="428.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">signals | next | cond | addr</text>
+<rect x="260" y="500" width="170" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="345.0" y="517.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Write-back</text>
+<text x="345.0" y="533.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">decode</text>
+<line x1="345.0" y1="480" x2="345.0" y2="498" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="345.0" y="474" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">wr_dst</text>
+<polygon points="760,480 796,501.6 796,578.4 760,600" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="778.0" y="540.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold"></text>
+<line x1="778.0" y1="460" x2="778.0" y2="478" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="778.0" y="454" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">cond_sel</text>
+<rect x="840" y="515" width="140" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="910.0" y="532.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Next-address</text>
+<text x="910.0" y="548.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">logic</text>
+<polyline points="45,160 58,160" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="41" y="160" font-size="12" text-anchor="end" dominant-baseline="central">IMM</text>
+<polyline points="45,190 58,190" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="41" y="190" font-size="12" text-anchor="end" dominant-baseline="central">A</text>
+<polyline points="96,145 138,145" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="200,145 268,145" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="230,145 230,55 36,55 36,130 58,130" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="230,75 50,75 50,100 58,100" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="230,145 230,240 330,240" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="334" y="240" font-size="12" text-anchor="start" dominant-baseline="central">PC → DataPath</text>
+<polyline points="410,145 450,145" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="450,12 450,350" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="450,12 560,12" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="564" y="12" font-size="12" text-anchor="start" dominant-baseline="central">IM bus → DataPath</text>
+<polyline points="450,165 498,165" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="450,260 498,260" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="580,260 620,260" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="624" y="260" font-size="12" text-anchor="start" dominant-baseline="central">→ DataPath, MUX_PC</text>
+<polyline points="580,178 620,178" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="624" y="178" font-size="12" text-anchor="start" dominant-baseline="central">reg → DataPath</text>
+<polyline points="450,350 498,350" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="534,365 568,365" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="630,365 660,365" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="660,365 660,415 485,415 485,380 498,380" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="660,365 660,330 740,330" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="744" y="330" font-size="12" text-anchor="start" dominant-baseline="central">cnt_zero</text>
+<polyline points="450,80 758,80" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="450,105 745,105 745,150 758,150" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="580,160 620,160" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="624" y="160" font-size="12" text-anchor="start" dominant-baseline="central">mode → WB decode</text>
+<polyline points="880,80 928,80" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="880,160 928,160" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="966,150 998,150" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="1030,170 1030,378" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="1030,300 820,300 820,205 928,205" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="820,222 858,222" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="910,222 928,222" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="960,420 800,420 800,190 928,190" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="1160,410 1185,410" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="1189" y="410" font-size="12" text-anchor="start" dominant-baseline="central">signals</text>
+<polyline points="200,525 258,525" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="196" y="525" font-size="12" text-anchor="end" dominant-baseline="central">SPEC.mode</text>
+<polyline points="430,515 470,515" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="474" y="515" font-size="12" text-anchor="start" dominant-baseline="central">wr_reg → DataPath</text>
+<polyline points="430,537 470,537" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="474" y="537" font-size="12" text-anchor="start" dominant-baseline="central">wr (cache) → DataPath</text>
+<polyline points="720,492 758,492" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="716" y="492" font-size="12" text-anchor="end" dominant-baseline="central">Z</text>
+<polyline points="720,511 758,511" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="716" y="511" font-size="12" text-anchor="end" dominant-baseline="central">N</text>
+<polyline points="720,530 758,530" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="716" y="530" font-size="12" text-anchor="end" dominant-baseline="central">C</text>
+<polyline points="720,549 758,549" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="716" y="549" font-size="12" text-anchor="end" dominant-baseline="central">ready</text>
+<polyline points="720,568 758,568" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="716" y="568" font-size="12" text-anchor="end" dominant-baseline="central">cnt_zero</text>
+<polyline points="720,587 758,587" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="716" y="587" font-size="12" text-anchor="end" dominant-baseline="central">1</text>
+<polyline points="796,540 838,540" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="1060,460 1060,540 982,540" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="910,565 910,590 1000,590" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="1004" y="590" font-size="12" text-anchor="start" dominant-baseline="central">mupc_sel</text>
+<circle cx="230" cy="145" r="3" fill="#000"/>
+<circle cx="230" cy="75" r="3" fill="#000"/>
+<circle cx="450" cy="145" r="3" fill="#000"/>
+<circle cx="450" cy="80" r="3" fill="#000"/>
+<circle cx="450" cy="165" r="3" fill="#000"/>
+<circle cx="450" cy="260" r="3" fill="#000"/>
+<circle cx="660" cy="365" r="3" fill="#000"/>
+<circle cx="450" cy="105" r="3" fill="#000"/>
+<circle cx="1030" cy="300" r="3" fill="#000"/>
+<circle cx="820" cy="222" r="3" fill="#000"/>
+<rect x="109.0" y="46" width="42" height="18" fill="#fff"/>
+<text x="130" y="55" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">(+1)</text>
+<rect x="109.0" y="66" width="42" height="18" fill="#fff"/>
+<text x="130" y="75" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">(+4)</text>
+<rect x="549.0" y="406" width="42" height="18" fill="#fff"/>
+<text x="570" y="415" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">(−1)</text>
+<rect x="674.5" y="321" width="51" height="18" fill="#fff"/>
+<text x="700" y="330" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">(==0)</text>
+<rect x="899.0" y="291" width="42" height="18" fill="#fff"/>
+<text x="920" y="300" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">(+1)</text>
+<text x="30" y="30" font-size="16" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">Control Unit</text>
+<text x="760" y="30" font-size="14" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">Sequencer</text>
+<text x="880" y="410" font-size="13" fill="#000" text-anchor="middle" dominant-baseline="central">addr</text>
+<text x="1068" y="500" font-size="13" fill="#000" text-anchor="start" dominant-baseline="central">next</text>
+</svg>
