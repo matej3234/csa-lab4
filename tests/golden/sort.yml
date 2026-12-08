@@ -1,0 +1,572 @@
+in_source: |
+  (define (print-num n)              ; print a number in decimal (recursive)
+    (if (< n 0)
+        (begin (write-char 45) (print-num (- 0 n)))   ; 45 = '-'
+        (begin
+          (if (> n 9) (print-num (/ n 10)) 0)
+          (write-char (+ 48 (mod n 10)))              ; 48 = '0'
+          n)))
+
+  (define (read-num)                 ; read digits until Enter
+    (set rn-n 0)
+    (set rn-sign 1)
+    (set rn-c (read-char))
+    (if (= rn-c 45) (begin (set rn-sign -1) (set rn-c (read-char))) 0)
+    (loop (!= rn-c 10)
+      (set rn-n (+ (* rn-n 10) (- rn-c 48)))
+      (set rn-c (read-char)))
+    (* rn-n rn-sign))
+
+  ; numbers one per line, the list ends with 0 (like a cstr)
+  (defarray nums 64)
+
+  (set n 0)
+  (set x (read-num))
+  (loop (!= x 0)
+    (aset nums n x)
+    (set n (+ n 1))
+    (set x (read-num)))
+
+  ; bubble sort
+  (set i 0)
+  (loop (< i n)
+    (set j 0)
+    (loop (< j (- (- n i) 1))
+      (if (> (aref nums j) (aref nums (+ j 1)))
+          (begin
+            (set tmp (aref nums j))
+            (aset nums j (aref nums (+ j 1)))
+            (aset nums (+ j 1) tmp))
+          0)
+      (set j (+ j 1)))
+    (set i (+ i 1)))
+
+  (set i 0)
+  (loop (< i n)
+    (print-num (aref nums i))
+    (write-char 32)
+    (set i (+ i 1)))
+  (write-char 10)
+in_stdin: |
+  5
+  3
+  -9
+  42
+  1
+  0
+log_limit: 300
+out_code: |
+  ; instruction memory
+     0 - 01200010000010         - mov #4096, R4  ; stack at the top
+     7 - 01200000000000         - mov #0, R0
+    14 - 0100400C020000         - mov R0, [524]
+    21 - 302024030000           - call #804 (read-num)
+    27 - 01004010020000         - mov R0, [528]
+    34 - 01200000000000         - mov #0, R0
+    41 - 0200                   - push R0  ; loop result slot
+  .loop1:
+    43 - 01401002000000         - mov [528], R0
+    50 - 16200000000000         - cmp #0, R0
+    57 - 21208A000000           - beq #138 (.endloop2)
+    63 - 01401002000000         - mov [528], R0
+    70 - 0200                   - push R0
+    72 - 01400C02000000         - mov [524], R0
+    79 - 010004                 - mov R0, R1
+    82 - 0300                   - pop R0
+    84 - 0100840C010000         - mov R0, [268 + R1*4]
+    91 - 01400C02000000         - mov [524], R0
+    98 - 10200100000000         - add #1, R0
+   105 - 0100400C020000         - mov R0, [524]
+   112 - 302024030000           - call #804 (read-num)
+   118 - 01004010020000         - mov R0, [528]
+   125 - 01007000000000         - mov R0, [R4 + 0]
+   132 - 20202B000000           - jmp #43 (.loop1)
+  .endloop2:
+   138 - 0300                   - pop R0
+   140 - 01200000000000         - mov #0, R0
+   147 - 01004014020000         - mov R0, [532]
+   154 - 01200000000000         - mov #0, R0
+   161 - 0200                   - push R0  ; loop result slot
+  .loop3:
+   163 - 01401402000000         - mov [532], R0
+   170 - 16400C02000000         - cmp [524], R0
+   177 - 2420E8010000           - bge #488 (.endloop4)
+   183 - 01200000000000         - mov #0, R0
+   190 - 01004018020000         - mov R0, [536]
+   197 - 01200000000000         - mov #0, R0
+   204 - 0200                   - push R0  ; loop result slot
+  .loop5:
+   206 - 01400C02000000         - mov [524], R0
+   213 - 11401402000000         - sub [532], R0
+   220 - 11200100000000         - sub #1, R0
+   227 - 0200                   - push R0
+   229 - 01401802000000         - mov [536], R0
+   236 - 0304                   - pop R1
+   238 - 160400                 - cmp R1, R0
+   241 - 2420C4010000           - bge #452 (.endloop6)
+   247 - 01401802000000         - mov [536], R0
+   254 - 010004                 - mov R0, R1
+   257 - 01840C01000000         - mov [268 + R1*4], R0
+   264 - 0200                   - push R0
+   266 - 01401802000000         - mov [536], R0
+   273 - 10200100000000         - add #1, R0
+   280 - 010004                 - mov R0, R1
+   283 - 01840C01000000         - mov [268 + R1*4], R0
+   290 - 0304                   - pop R1
+   292 - 160400                 - cmp R1, R0
+   295 - 24209B010000           - bge #411 (.else7)
+   301 - 01401802000000         - mov [536], R0
+   308 - 010004                 - mov R0, R1
+   311 - 01840C01000000         - mov [268 + R1*4], R0
+   318 - 0100401C020000         - mov R0, [540]
+   325 - 01401802000000         - mov [536], R0
+   332 - 10200100000000         - add #1, R0
+   339 - 010004                 - mov R0, R1
+   342 - 01840C01000000         - mov [268 + R1*4], R0
+   349 - 0200                   - push R0
+   351 - 01401802000000         - mov [536], R0
+   358 - 010004                 - mov R0, R1
+   361 - 0300                   - pop R0
+   363 - 0100840C010000         - mov R0, [268 + R1*4]
+   370 - 01401C02000000         - mov [540], R0
+   377 - 0200                   - push R0
+   379 - 01401802000000         - mov [536], R0
+   386 - 10200100000000         - add #1, R0
+   393 - 010004                 - mov R0, R1
+   396 - 0300                   - pop R0
+   398 - 0100840C010000         - mov R0, [268 + R1*4]
+   405 - 2020A2010000           - jmp #418 (.endif8)
+  .else7:
+   411 - 01200000000000         - mov #0, R0
+  .endif8:
+   418 - 01401802000000         - mov [536], R0
+   425 - 10200100000000         - add #1, R0
+   432 - 01004018020000         - mov R0, [536]
+   439 - 01007000000000         - mov R0, [R4 + 0]
+   446 - 2020CE000000           - jmp #206 (.loop5)
+  .endloop6:
+   452 - 0300                   - pop R0
+   454 - 01401402000000         - mov [532], R0
+   461 - 10200100000000         - add #1, R0
+   468 - 01004014020000         - mov R0, [532]
+   475 - 01007000000000         - mov R0, [R4 + 0]
+   482 - 2020A3000000           - jmp #163 (.loop3)
+  .endloop4:
+   488 - 0300                   - pop R0
+   490 - 01200000000000         - mov #0, R0
+   497 - 01004014020000         - mov R0, [532]
+   504 - 01200000000000         - mov #0, R0
+   511 - 0200                   - push R0  ; loop result slot
+  .loop9:
+   513 - 01401402000000         - mov [532], R0
+   520 - 16400C02000000         - cmp [524], R0
+   527 - 242065020000           - bge #613 (.endloop10)
+   533 - 01401402000000         - mov [532], R0
+   540 - 010004                 - mov R0, R1
+   543 - 01840C01000000         - mov [268 + R1*4], R0
+   550 - 0200                   - push R0
+   552 - 302076020000           - call #630 (print-num)
+   558 - 10200400000010         - add #4, R4
+   565 - 01202000000000         - mov #32, R0
+   572 - 01004084000000         - mov R0, [132]
+   579 - 01401402000000         - mov [532], R0
+   586 - 10200100000000         - add #1, R0
+   593 - 01004014020000         - mov R0, [532]
+   600 - 01007000000000         - mov R0, [R4 + 0]
+   607 - 202001020000           - jmp #513 (.loop9)
+  .endloop10:
+   613 - 0300                   - pop R0
+   615 - 01200A00000000         - mov #10, R0
+   622 - 01004084000000         - mov R0, [132]
+   629 - 00                     - halt
+  print-num:
+   630 - 01700400000000         - mov [R4 + 4], R0
+   637 - 16200000000000         - cmp #0, R0
+   644 - 2420BB020000           - bge #699 (.else11)
+   650 - 01202D00000000         - mov #45, R0
+   657 - 01004084000000         - mov R0, [132]
+   664 - 01200000000000         - mov #0, R0
+   671 - 11700400000000         - sub [R4 + 4], R0
+   678 - 0200                   - push R0
+   680 - 302076020000           - call #630 (print-num)
+   686 - 10200400000010         - add #4, R4
+   693 - 202023030000           - jmp #803 (.endif12)
+  .else11:
+   699 - 01200900000000         - mov #9, R0
+   706 - 16700400000000         - cmp [R4 + 4], R0
+   713 - 2420F2020000           - bge #754 (.else13)
+   719 - 01700400000000         - mov [R4 + 4], R0
+   726 - 13200A00000000         - div #10, R0
+   733 - 0200                   - push R0
+   735 - 302076020000           - call #630 (print-num)
+   741 - 10200400000010         - add #4, R4
+   748 - 2020F9020000           - jmp #761 (.endif14)
+  .else13:
+   754 - 01200000000000         - mov #0, R0
+  .endif14:
+   761 - 01700400000000         - mov [R4 + 4], R0
+   768 - 14200A00000000         - mod #10, R0
+   775 - 0200                   - push R0
+   777 - 01203000000000         - mov #48, R0
+   784 - 0304                   - pop R1
+   786 - 100400                 - add R1, R0
+   789 - 01004084000000         - mov R0, [132]
+   796 - 01700400000000         - mov [R4 + 4], R0
+  .endif12:
+   803 - 31                     - ret
+  read-num:
+   804 - 01200000000000         - mov #0, R0
+   811 - 01004000010000         - mov R0, [256]
+   818 - 01200100000000         - mov #1, R0
+   825 - 01004004010000         - mov R0, [260]
+   832 - 01408000000000         - mov [128], R0
+   839 - 01004008010000         - mov R0, [264]
+   846 - 01400801000000         - mov [264], R0
+   853 - 16202D00000000         - cmp #45, R0
+   860 - 222084030000           - bne #900 (.else15)
+   866 - 0120FFFFFFFF00         - mov #-1, R0
+   873 - 01004004010000         - mov R0, [260]
+   880 - 01408000000000         - mov [128], R0
+   887 - 01004008010000         - mov R0, [264]
+   894 - 20208B030000           - jmp #907 (.endif16)
+  .else15:
+   900 - 01200000000000         - mov #0, R0
+  .endif16:
+   907 - 01200000000000         - mov #0, R0
+   914 - 0200                   - push R0  ; loop result slot
+  .loop17:
+   916 - 01400801000000         - mov [264], R0
+   923 - 16200A00000000         - cmp #10, R0
+   930 - 2120ED030000           - beq #1005 (.endloop18)
+   936 - 01400801000000         - mov [264], R0
+   943 - 11203000000000         - sub #48, R0
+   950 - 0200                   - push R0
+   952 - 01400001000000         - mov [256], R0
+   959 - 12200A00000000         - mul #10, R0
+   966 - 0304                   - pop R1
+   968 - 100400                 - add R1, R0
+   971 - 01004000010000         - mov R0, [256]
+   978 - 01408000000000         - mov [128], R0
+   985 - 01004008010000         - mov R0, [264]
+   992 - 01007000000000         - mov R0, [R4 + 0]
+   999 - 202094030000           - jmp #916 (.loop17)
+  .endloop18:
+  1005 - 0300                   - pop R0
+  1007 - 01400001000000         - mov [256], R0
+  1014 - 12400401000000         - mul [260], R0
+  1021 - 31                     - ret
+
+  ; data memory
+   256 - var rn-n
+   260 - var rn-sign
+   264 - var rn-c
+   268 - array nums[64]
+   524 - var n
+   528 - var x
+   532 - var i
+   536 - var j
+   540 - var tmp
+out_stdout: "-9 1 3 5 42 \n"
+out_log: |
+  --- [0] mov #4096, R4
+  t=1      uPC=0(fetch)         PC=1     R0=0 R1=0 R2=0 R3=0 R4=0 A=0 B=0 ACC=0 AR=0 ZNC=000
+  t=2      uPC=28(mov)          PC=2     R0=0 R1=0 R2=0 R3=0 R4=0 A=0 B=0 ACC=0 AR=0 ZNC=000
+  t=3      uPC=2(src_imm)       PC=6     R0=0 R1=0 R2=0 R3=0 R4=0 A=0 B=0 ACC=0 AR=0 ZNC=000
+  t=4      uPC=3                PC=6     R0=0 R1=0 R2=0 R3=0 R4=0 A=4096 B=0 ACC=0 AR=0 ZNC=000
+  t=5      uPC=29               PC=7     R0=0 R1=0 R2=0 R3=0 R4=0 A=4096 B=0 ACC=0 AR=0 ZNC=000
+  t=6      uPC=21(addr_reg)     PC=7     R0=0 R1=0 R2=0 R3=0 R4=0 A=4096 B=0 ACC=0 AR=0 ZNC=000
+  t=7      uPC=30               PC=7     R0=0 R1=0 R2=0 R3=0 R4=4096 A=4096 B=0 ACC=0 AR=0 ZNC=000
+  --- [7] mov #0, R0
+  t=8      uPC=0(fetch)         PC=8     R0=0 R1=0 R2=0 R3=0 R4=4096 A=4096 B=0 ACC=0 AR=0 ZNC=000
+  t=9      uPC=28(mov)          PC=9     R0=0 R1=0 R2=0 R3=0 R4=4096 A=4096 B=0 ACC=0 AR=0 ZNC=000
+  t=10     uPC=2(src_imm)       PC=13    R0=0 R1=0 R2=0 R3=0 R4=4096 A=4096 B=0 ACC=0 AR=0 ZNC=000
+  t=11     uPC=3                PC=13    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=000
+  t=12     uPC=29               PC=14    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=000
+  t=13     uPC=21(addr_reg)     PC=14    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=000
+  t=14     uPC=30               PC=14    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=100
+  --- [14] mov R0, [524]
+  t=15     uPC=0(fetch)         PC=15    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=100
+  t=16     uPC=28(mov)          PC=16    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=100
+  t=17     uPC=1(src_reg)       PC=16    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=100
+  t=18     uPC=29               PC=17    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=100
+  t=19     uPC=22(addr_abs)     PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100
+  t=20     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 1/10
+  t=21     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 2/10
+  t=22     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 3/10
+  t=23     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 4/10
+  t=24     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 5/10
+  t=25     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 6/10
+  t=26     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 7/10
+  t=27     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 8/10
+  t=28     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] waiting 9/10
+  t=29     uPC=30               PC=21    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100  | cache write [524] = 0 done 10/10
+  --- [21] call #804
+  t=30     uPC=0(fetch)         PC=22    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100
+  t=31     uPC=79(call)         PC=23    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100
+  t=32     uPC=2(src_imm)       PC=27    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=524 ZNC=100
+  t=33     uPC=3                PC=27    R0=0 R1=0 R2=0 R3=0 R4=4096 A=804 B=0 ACC=0 AR=524 ZNC=100
+  t=34     uPC=80               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4096 A=804 B=4096 ACC=0 AR=524 ZNC=100
+  t=35     uPC=81               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100
+  t=36     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 1/10
+  t=37     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 2/10
+  t=38     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 3/10
+  t=39     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 4/10
+  t=40     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 5/10
+  t=41     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 6/10
+  t=42     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 7/10
+  t=43     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 8/10
+  t=44     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 9/10
+  t=45     uPC=82               PC=27    R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] = 27 done 10/10
+  t=46     uPC=83               PC=804   R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100
+  --- [804] mov #0, R0
+  t=47     uPC=0(fetch)         PC=805   R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100
+  t=48     uPC=28(mov)          PC=806   R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100
+  t=49     uPC=2(src_imm)       PC=810   R0=0 R1=0 R2=0 R3=0 R4=4092 A=804 B=4096 ACC=0 AR=4092 ZNC=100
+  t=50     uPC=3                PC=810   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=51     uPC=29               PC=811   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=52     uPC=21(addr_reg)     PC=811   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=53     uPC=30               PC=811   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  --- [811] mov R0, [256]
+  t=54     uPC=0(fetch)         PC=812   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=55     uPC=28(mov)          PC=813   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=56     uPC=1(src_reg)       PC=813   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=57     uPC=29               PC=814   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=58     uPC=22(addr_abs)     PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100
+  t=59     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 1/10
+  t=60     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 2/10
+  t=61     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 3/10
+  t=62     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 4/10
+  t=63     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 5/10
+  t=64     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 6/10
+  t=65     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 7/10
+  t=66     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 8/10
+  t=67     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] waiting 9/10
+  t=68     uPC=30               PC=818   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100  | cache write [256] = 0 done 10/10
+  --- [818] mov #1, R0
+  t=69     uPC=0(fetch)         PC=819   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100
+  t=70     uPC=28(mov)          PC=820   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100
+  t=71     uPC=2(src_imm)       PC=824   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=256 ZNC=100
+  t=72     uPC=3                PC=824   R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=256 ZNC=100
+  t=73     uPC=29               PC=825   R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=256 ZNC=100
+  t=74     uPC=21(addr_reg)     PC=825   R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=256 ZNC=100
+  t=75     uPC=30               PC=825   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=256 ZNC=000
+  --- [825] mov R0, [260]
+  t=76     uPC=0(fetch)         PC=826   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=256 ZNC=000
+  t=77     uPC=28(mov)          PC=827   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=256 ZNC=000
+  t=78     uPC=1(src_reg)       PC=827   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=256 ZNC=000
+  t=79     uPC=29               PC=828   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=256 ZNC=000
+  t=80     uPC=22(addr_abs)     PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000
+  t=81     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 1/10
+  t=82     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 2/10
+  t=83     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 3/10
+  t=84     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 4/10
+  t=85     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 5/10
+  t=86     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 6/10
+  t=87     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 7/10
+  t=88     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 8/10
+  t=89     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] waiting 9/10
+  t=90     uPC=30               PC=832   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000  | cache write [260] = 1 done 10/10
+  --- [832] mov [128], R0
+  t=91     uPC=0(fetch)         PC=833   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000
+  t=92     uPC=28(mov)          PC=834   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=260 ZNC=000
+  t=93     uPC=4(src_abs)       PC=838   R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=128 ZNC=000
+  t=94     uPC=5                PC=838   R0=1 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=128 ZNC=000  | IN  53 '5'
+  t=95     uPC=29               PC=839   R0=1 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=128 ZNC=000
+  t=96     uPC=21(addr_reg)     PC=839   R0=1 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=128 ZNC=000
+  t=97     uPC=30               PC=839   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=128 ZNC=000
+  --- [839] mov R0, [264]
+  t=98     uPC=0(fetch)         PC=840   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=128 ZNC=000
+  t=99     uPC=28(mov)          PC=841   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=128 ZNC=000
+  t=100    uPC=1(src_reg)       PC=841   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=128 ZNC=000
+  t=101    uPC=29               PC=842   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=128 ZNC=000
+  t=102    uPC=22(addr_abs)     PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=103    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 1/10
+  t=104    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 2/10
+  t=105    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 3/10
+  t=106    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 4/10
+  t=107    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 5/10
+  t=108    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 6/10
+  t=109    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 7/10
+  t=110    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 8/10
+  t=111    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 9/10
+  t=112    uPC=30               PC=846   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache write [264] = 53 done 10/10
+  --- [846] mov [264], R0
+  t=113    uPC=0(fetch)         PC=847   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=114    uPC=28(mov)          PC=848   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=115    uPC=4(src_abs)       PC=852   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=116    uPC=5                PC=852   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000  | cache hit  [264] = 53
+  t=117    uPC=29               PC=853   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=118    uPC=21(addr_reg)     PC=853   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=119    uPC=30               PC=853   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  --- [853] cmp #45, R0
+  t=120    uPC=0(fetch)         PC=854   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=121    uPC=49(cmp)          PC=855   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=122    uPC=2(src_imm)       PC=859   R0=53 R1=0 R2=0 R3=0 R4=4092 A=53 B=4096 ACC=0 AR=264 ZNC=000
+  t=123    uPC=3                PC=859   R0=53 R1=0 R2=0 R3=0 R4=4092 A=45 B=4096 ACC=0 AR=264 ZNC=000
+  t=124    uPC=50               PC=860   R0=53 R1=0 R2=0 R3=0 R4=4092 A=45 B=4096 ACC=0 AR=264 ZNC=000
+  t=125    uPC=12(dst_reg)      PC=860   R0=53 R1=0 R2=0 R3=0 R4=4092 A=45 B=53 ACC=0 AR=264 ZNC=000
+  t=126    uPC=51               PC=860   R0=53 R1=0 R2=0 R3=0 R4=4092 A=45 B=53 ACC=0 AR=264 ZNC=000
+  --- [860] bne #900
+  t=127    uPC=0(fetch)         PC=861   R0=53 R1=0 R2=0 R3=0 R4=4092 A=45 B=53 ACC=0 AR=264 ZNC=000
+  t=128    uPC=67(bne)          PC=862   R0=53 R1=0 R2=0 R3=0 R4=4092 A=45 B=53 ACC=0 AR=264 ZNC=000
+  t=129    uPC=2(src_imm)       PC=866   R0=53 R1=0 R2=0 R3=0 R4=4092 A=45 B=53 ACC=0 AR=264 ZNC=000
+  t=130    uPC=3                PC=866   R0=53 R1=0 R2=0 R3=0 R4=4092 A=900 B=53 ACC=0 AR=264 ZNC=000
+  t=131    uPC=68               PC=866   R0=53 R1=0 R2=0 R3=0 R4=4092 A=900 B=53 ACC=0 AR=264 ZNC=000
+  t=132    uPC=69               PC=900   R0=53 R1=0 R2=0 R3=0 R4=4092 A=900 B=53 ACC=0 AR=264 ZNC=000
+  --- [900] mov #0, R0
+  t=133    uPC=0(fetch)         PC=901   R0=53 R1=0 R2=0 R3=0 R4=4092 A=900 B=53 ACC=0 AR=264 ZNC=000
+  t=134    uPC=28(mov)          PC=902   R0=53 R1=0 R2=0 R3=0 R4=4092 A=900 B=53 ACC=0 AR=264 ZNC=000
+  t=135    uPC=2(src_imm)       PC=906   R0=53 R1=0 R2=0 R3=0 R4=4092 A=900 B=53 ACC=0 AR=264 ZNC=000
+  t=136    uPC=3                PC=906   R0=53 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=000
+  t=137    uPC=29               PC=907   R0=53 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=000
+  t=138    uPC=21(addr_reg)     PC=907   R0=53 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=000
+  t=139    uPC=30               PC=907   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  --- [907] mov #0, R0
+  t=140    uPC=0(fetch)         PC=908   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=141    uPC=28(mov)          PC=909   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=142    uPC=2(src_imm)       PC=913   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=143    uPC=3                PC=913   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=144    uPC=29               PC=914   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=145    uPC=21(addr_reg)     PC=914   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=146    uPC=30               PC=914   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  --- [914] push R0
+  t=147    uPC=0(fetch)         PC=915   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=148    uPC=52(push)         PC=916   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=149    uPC=1(src_reg)       PC=916   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=53 ACC=0 AR=264 ZNC=100
+  t=150    uPC=53               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=264 ZNC=100
+  t=151    uPC=54               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100
+  t=152    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 1/10
+  t=153    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 2/10
+  t=154    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 3/10
+  t=155    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 4/10
+  t=156    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 5/10
+  t=157    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 6/10
+  t=158    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 7/10
+  t=159    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 8/10
+  t=160    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] waiting 9/10
+  t=161    uPC=55               PC=916   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100  | cache write [4088] = 0 done 10/10
+  --- [916] mov [264], R0
+  t=162    uPC=0(fetch)         PC=917   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100
+  t=163    uPC=28(mov)          PC=918   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=4088 ZNC=100
+  t=164    uPC=4(src_abs)       PC=922   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=264 ZNC=100
+  t=165    uPC=5                PC=922   R0=0 R1=0 R2=0 R3=0 R4=4088 A=53 B=4092 ACC=0 AR=264 ZNC=100  | cache hit  [264] = 53
+  t=166    uPC=29               PC=923   R0=0 R1=0 R2=0 R3=0 R4=4088 A=53 B=4092 ACC=0 AR=264 ZNC=100
+  t=167    uPC=21(addr_reg)     PC=923   R0=0 R1=0 R2=0 R3=0 R4=4088 A=53 B=4092 ACC=0 AR=264 ZNC=100
+  t=168    uPC=30               PC=923   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=4092 ACC=0 AR=264 ZNC=000
+  --- [923] cmp #10, R0
+  t=169    uPC=0(fetch)         PC=924   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=4092 ACC=0 AR=264 ZNC=000
+  t=170    uPC=49(cmp)          PC=925   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=4092 ACC=0 AR=264 ZNC=000
+  t=171    uPC=2(src_imm)       PC=929   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=4092 ACC=0 AR=264 ZNC=000
+  t=172    uPC=3                PC=929   R0=53 R1=0 R2=0 R3=0 R4=4088 A=10 B=4092 ACC=0 AR=264 ZNC=000
+  t=173    uPC=50               PC=930   R0=53 R1=0 R2=0 R3=0 R4=4088 A=10 B=4092 ACC=0 AR=264 ZNC=000
+  t=174    uPC=12(dst_reg)      PC=930   R0=53 R1=0 R2=0 R3=0 R4=4088 A=10 B=53 ACC=0 AR=264 ZNC=000
+  t=175    uPC=51               PC=930   R0=53 R1=0 R2=0 R3=0 R4=4088 A=10 B=53 ACC=0 AR=264 ZNC=000
+  --- [930] beq #1005
+  t=176    uPC=0(fetch)         PC=931   R0=53 R1=0 R2=0 R3=0 R4=4088 A=10 B=53 ACC=0 AR=264 ZNC=000
+  t=177    uPC=64(beq)          PC=932   R0=53 R1=0 R2=0 R3=0 R4=4088 A=10 B=53 ACC=0 AR=264 ZNC=000
+  t=178    uPC=2(src_imm)       PC=936   R0=53 R1=0 R2=0 R3=0 R4=4088 A=10 B=53 ACC=0 AR=264 ZNC=000
+  t=179    uPC=3                PC=936   R0=53 R1=0 R2=0 R3=0 R4=4088 A=1005 B=53 ACC=0 AR=264 ZNC=000
+  t=180    uPC=65               PC=936   R0=53 R1=0 R2=0 R3=0 R4=4088 A=1005 B=53 ACC=0 AR=264 ZNC=000
+  --- [936] mov [264], R0
+  t=181    uPC=0(fetch)         PC=937   R0=53 R1=0 R2=0 R3=0 R4=4088 A=1005 B=53 ACC=0 AR=264 ZNC=000
+  t=182    uPC=28(mov)          PC=938   R0=53 R1=0 R2=0 R3=0 R4=4088 A=1005 B=53 ACC=0 AR=264 ZNC=000
+  t=183    uPC=4(src_abs)       PC=942   R0=53 R1=0 R2=0 R3=0 R4=4088 A=1005 B=53 ACC=0 AR=264 ZNC=000
+  t=184    uPC=5                PC=942   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=53 ACC=0 AR=264 ZNC=000  | cache hit  [264] = 53
+  t=185    uPC=29               PC=943   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=53 ACC=0 AR=264 ZNC=000
+  t=186    uPC=21(addr_reg)     PC=943   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=53 ACC=0 AR=264 ZNC=000
+  t=187    uPC=30               PC=943   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=53 ACC=0 AR=264 ZNC=000
+  --- [943] sub #48, R0
+  t=188    uPC=0(fetch)         PC=944   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=53 ACC=0 AR=264 ZNC=000
+  t=189    uPC=34(sub)          PC=945   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=53 ACC=0 AR=264 ZNC=000
+  t=190    uPC=2(src_imm)       PC=949   R0=53 R1=0 R2=0 R3=0 R4=4088 A=53 B=53 ACC=0 AR=264 ZNC=000
+  t=191    uPC=3                PC=949   R0=53 R1=0 R2=0 R3=0 R4=4088 A=48 B=53 ACC=0 AR=264 ZNC=000
+  t=192    uPC=35               PC=950   R0=53 R1=0 R2=0 R3=0 R4=4088 A=48 B=53 ACC=0 AR=264 ZNC=000
+  t=193    uPC=12(dst_reg)      PC=950   R0=53 R1=0 R2=0 R3=0 R4=4088 A=48 B=53 ACC=0 AR=264 ZNC=000
+  t=194    uPC=36               PC=950   R0=5 R1=0 R2=0 R3=0 R4=4088 A=48 B=53 ACC=0 AR=264 ZNC=000
+  --- [950] push R0
+  t=195    uPC=0(fetch)         PC=951   R0=5 R1=0 R2=0 R3=0 R4=4088 A=48 B=53 ACC=0 AR=264 ZNC=000
+  t=196    uPC=52(push)         PC=952   R0=5 R1=0 R2=0 R3=0 R4=4088 A=48 B=53 ACC=0 AR=264 ZNC=000
+  t=197    uPC=1(src_reg)       PC=952   R0=5 R1=0 R2=0 R3=0 R4=4088 A=5 B=53 ACC=0 AR=264 ZNC=000
+  t=198    uPC=53               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4088 A=5 B=4088 ACC=0 AR=264 ZNC=000
+  t=199    uPC=54               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000
+  t=200    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 1/10
+  t=201    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 2/10
+  t=202    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 3/10
+  t=203    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 4/10
+  t=204    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 5/10
+  t=205    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 6/10
+  t=206    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 7/10
+  t=207    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 8/10
+  t=208    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] waiting 9/10
+  t=209    uPC=55               PC=952   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000  | cache write [4084] = 5 done 10/10
+  --- [952] mov [256], R0
+  t=210    uPC=0(fetch)         PC=953   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000
+  t=211    uPC=28(mov)          PC=954   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=4084 ZNC=000
+  t=212    uPC=4(src_abs)       PC=958   R0=5 R1=0 R2=0 R3=0 R4=4084 A=5 B=4088 ACC=0 AR=256 ZNC=000
+  t=213    uPC=5                PC=958   R0=5 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=000  | cache hit  [256] = 0
+  t=214    uPC=29               PC=959   R0=5 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=000
+  t=215    uPC=21(addr_reg)     PC=959   R0=5 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=000
+  t=216    uPC=30               PC=959   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
+  --- [959] mul #10, R0
+  t=217    uPC=0(fetch)         PC=960   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
+  t=218    uPC=37(mul)          PC=961   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
+  t=219    uPC=2(src_imm)       PC=965   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
+  t=220    uPC=3                PC=965   R0=0 R1=0 R2=0 R3=0 R4=4084 A=10 B=4088 ACC=0 AR=256 ZNC=100
+  t=221    uPC=38               PC=966   R0=0 R1=0 R2=0 R3=0 R4=4084 A=10 B=4088 ACC=0 AR=256 ZNC=100
+  t=222    uPC=12(dst_reg)      PC=966   R0=0 R1=0 R2=0 R3=0 R4=4084 A=10 B=0 ACC=0 AR=256 ZNC=100
+  t=223    uPC=39               PC=966   R0=0 R1=0 R2=0 R3=0 R4=4084 A=10 B=0 ACC=0 AR=256 ZNC=100
+  --- [966] pop R1
+  t=224    uPC=0(fetch)         PC=967   R0=0 R1=0 R2=0 R3=0 R4=4084 A=10 B=0 ACC=0 AR=256 ZNC=100
+  t=225    uPC=56(pop)          PC=967   R0=0 R1=0 R2=0 R3=0 R4=4084 A=10 B=4084 ACC=0 AR=256 ZNC=100
+  t=226    uPC=57               PC=967   R0=0 R1=0 R2=0 R3=0 R4=4084 A=10 B=4084 ACC=0 AR=4084 ZNC=100
+  t=227    uPC=58               PC=967   R0=0 R1=0 R2=0 R3=0 R4=4084 A=5 B=4084 ACC=0 AR=4084 ZNC=100  | cache hit  [4084] = 5
+  t=228    uPC=59               PC=967   R0=0 R1=0 R2=0 R3=0 R4=4088 A=5 B=4084 ACC=0 AR=4084 ZNC=100
+  t=229    uPC=60               PC=968   R0=0 R1=0 R2=0 R3=0 R4=4088 A=5 B=4084 ACC=0 AR=4084 ZNC=100
+  t=230    uPC=21(addr_reg)     PC=968   R0=0 R1=0 R2=0 R3=0 R4=4088 A=5 B=4084 ACC=0 AR=4084 ZNC=100
+  t=231    uPC=61               PC=968   R0=0 R1=5 R2=0 R3=0 R4=4088 A=5 B=4084 ACC=0 AR=4084 ZNC=000
+  --- [968] add R1, R0
+  t=232    uPC=0(fetch)         PC=969   R0=0 R1=5 R2=0 R3=0 R4=4088 A=5 B=4084 ACC=0 AR=4084 ZNC=000
+  t=233    uPC=31(add)          PC=970   R0=0 R1=5 R2=0 R3=0 R4=4088 A=5 B=4084 ACC=0 AR=4084 ZNC=000
+  t=234    uPC=1(src_reg)       PC=970   R0=0 R1=5 R2=0 R3=0 R4=4088 A=5 B=4084 ACC=0 AR=4084 ZNC=000
+  t=235    uPC=32               PC=971   R0=0 R1=5 R2=0 R3=0 R4=4088 A=5 B=4084 ACC=0 AR=4084 ZNC=000
+  t=236    uPC=12(dst_reg)      PC=971   R0=0 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=4084 ZNC=000
+  t=237    uPC=33               PC=971   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=4084 ZNC=000
+  --- [971] mov R0, [256]
+  t=238    uPC=0(fetch)         PC=972   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=4084 ZNC=000
+  t=239    uPC=28(mov)          PC=973   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=4084 ZNC=000
+  t=240    uPC=1(src_reg)       PC=973   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=4084 ZNC=000
+  t=241    uPC=29               PC=974   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=4084 ZNC=000
+  t=242    uPC=22(addr_abs)     PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000
+  t=243    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 1/10
+  t=244    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 2/10
+  t=245    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 3/10
+  t=246    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 4/10
+  t=247    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 5/10
+  t=248    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 6/10
+  t=249    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 7/10
+  t=250    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 8/10
+  t=251    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] waiting 9/10
+  t=252    uPC=30               PC=978   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000  | cache write [256] = 5 done 10/10
+  --- [978] mov [128], R0
+  t=253    uPC=0(fetch)         PC=979   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000
+  t=254    uPC=28(mov)          PC=980   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=256 ZNC=000
+  t=255    uPC=4(src_abs)       PC=984   R0=5 R1=5 R2=0 R3=0 R4=4088 A=5 B=0 ACC=0 AR=128 ZNC=000
+  t=256    uPC=5                PC=984   R0=5 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=128 ZNC=000  | IN  10 '\n'
+  t=257    uPC=29               PC=985   R0=5 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=128 ZNC=000
+  t=258    uPC=21(addr_reg)     PC=985   R0=5 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=128 ZNC=000
+  t=259    uPC=30               PC=985   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=128 ZNC=000
+  --- [985] mov R0, [264]
+  t=260    uPC=0(fetch)         PC=986   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=128 ZNC=000
+  t=261    uPC=28(mov)          PC=987   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=128 ZNC=000
+  t=262    uPC=1(src_reg)       PC=987   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=128 ZNC=000
+  t=263    uPC=29               PC=988   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=128 ZNC=000
+  t=264    uPC=22(addr_abs)     PC=992   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=264 ZNC=000
+  t=265    uPC=30               PC=992   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 1/10
+  t=266    uPC=30               PC=992   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 2/10
+  t=267    uPC=30               PC=992   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 3/10
+  t=268    uPC=30               PC=992   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 4/10
+  t=269    uPC=30               PC=992   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 5/10
+  t=270    uPC=30               PC=992   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 6/10
+  t=271    uPC=30               PC=992   R0=10 R1=5 R2=0 R3=0 R4=4088 A=10 B=0 ACC=0 AR=264 ZNC=000  | cache write [264] waiting 7/10
+  ...
+  stop: halt; ticks=8985, instructions=1001, cache_hits=315, cache_misses=41

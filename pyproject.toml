@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csa-lab4"
+version = "1.0.0"
+description = "Lisp -> CISC microcoded processor model (computer architecture, lab 4)"
+requires-python = ">=3.12"
+dependencies = ["pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy", "types-PyYAML"]
+
+[tool.setuptools]
+py-modules = ["isa", "translator", "microcode", "machine"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D",       # docstrings: the report documents the code, not every function
+    "COM812",  # conflicts with the formatter
+    "T201",    # print is the CLI output
+    "S101",    # assert is used for translator/simulator invariants
+    "PLR2004", # magic numbers: bit widths and opcodes are the point of this project
+    "FBT001", "FBT002",  # boolean flags in a couple of helpers
+    "TRY003", "EM101", "EM102",  # short error messages are fine here
+    "PLW2901",
+    "CPY001",  # no license headers in a lab project
+    "PT018",   # compound asserts state one invariant
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["INP001", "ANN"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["isa.py", "translator.py", "microcode.py", "machine.py", "tests"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

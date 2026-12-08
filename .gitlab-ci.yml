@@ -1,0 +1,9 @@
+image: python:3.12
+
+check:
+  script:
+    - pip install -e ".[dev]"
+    - ruff format --check .
+    - ruff check .
+    - mypy
+    - pytest -v
