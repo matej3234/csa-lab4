@@ -12,7 +12,7 @@
 | `stream` | ввод-вывод потоком символов |
 | `mem` | ввод-вывод отображён на память (порты `0x80`, `0x84`) |
 | `cstr` | строки, оканчивающиеся нулём |
-| `cache` | память данных через кеш: попадание 1 такт, обращение к памяти 10 тактов |
+| `cache` | усложнение — **не реализовано**: память данных без кеша, обращение занимает 1 такт |
 | `alg1` | `is_prime`, `format_string` |
 
 Содержание:
@@ -168,20 +168,19 @@ poly        = opcode | n (1 byte, 1..7) | (c, x) * n | dst
 ### Команды
 
 Такты: команда читается по частям, каждый операнд обрабатывается своей микропрограммой.
-Ниже — такты без ожидания памяти. Каждое обращение к памяти данных, которое не попало в кеш, и каждая
-запись в память добавляют **+9 тактов** (всего 10 на обращение).
+Обращение к памяти данных (чтение или запись) занимает 1 такт.
 
 | Opcode | Команда | Действие | Такты |
 |---|---|---|---|
 | 00 | `halt` | остановка | 2 |
 | 01 | `mov src, dst` | dst = src | 1 + S + A + 1 |
-| 02 | `push src` | SP −= 4; mem[SP] = src | 1 + S + 3 (+9 запись) |
+| 02 | `push src` | SP −= 4; mem[SP] = src | 1 + S + 3 |
 | 03 | `pop dst` | dst = mem[SP]; SP += 4 | 1 + 4 + A + 1 |
 | 10–15 | `add sub mul div mod adc src, dst` | dst = dst ∘ src (`adc`: + C) | 1 + S + D + 1 |
 | 16 | `cmp src, dst` | флаги по dst − src | 1 + S + D + 1 |
 | 20 | `jmp addr` | PC = addr | 1 + S + 1 |
 | 21–25 | `beq bne blt bge bcs addr` | переход, если Z / ¬Z / N / ¬N / C | 1 + S + 1 (+1 если переход) |
-| 30 | `call addr` | push PC; PC = addr | 1 + S + 4 (+9 запись) |
+| 30 | `call addr` | push PC; PC = addr | 1 + S + 4 |
 | 31 | `ret` | PC = pop | 5 |
 | 40 | `poly n, c1, x1, …, cn, xn, dst` | dst = c1·x1 + … + cn·xn | 2 + Σ(S(c) + D(x) + 2) + A + 1 |
 
@@ -196,8 +195,8 @@ S, D, A — такты на операнд-источник, операнд-пр
 | `[R + n]` | 4 | 4 | 3 |
 | `[addr + R*4]` | 4 | 4 | 3 |
 
-Примеры (проверены на модели): `mov R1, R0` — 6, `add #5, R0` — 7, `add [x], R0` — 7 (попадание),
-`mov R0, [x]` — 15 (запись в память), `add #1, [x]` — 17.
+Примеры (проверены на модели): `mov R1, R0` — 6, `add #5, R0` — 7, `add [x], R0` — 7,
+`mov R0, [x]` — 6, `add #1, [x]` — 8.
 
 Переходы для сравнений `<` и `>` используют только `blt`/`bge`: для `>` транслятор меняет операнды
 местами (a > b ⇔ b < a). Поэтому `bgt`/`ble` не нужны.
@@ -249,11 +248,11 @@ python machine.py <code_file> <input_file>
 | ALU | add, sub, mul, div, mod, adc, pass, IDX (R + L·4), zero | `alu_op` |
 | Flags | Z, N, C → в CU | `latch_flags` |
 | AR | адрес для памяти: из шины памяти команд (абсолютный адрес) или из АЛУ | `ar_sel`, `latch_ar` |
-| IO decoder | смотрит на AR: `0x80`/`0x84` — устройство, иначе кеш. Только сигналы | `is_io`, `rd_in`, `wr_out` |
-| Cache | прямого отображения, 16 строк по слову; index = (addr >> 2) & 15, tag = addr >> 6; сквозная запись | `rd`, `wr`, `ready` |
-| MUX_MEM | шина MEM: данные кеша или входного порта | `is_io` |
+| IO decoder | смотрит на AR: `0x80`/`0x84` — устройство, иначе память данных. Только сигналы | `is_io`, `rd_in`, `wr_out` |
+| Data memory | 4096 байт, однопортовая, байтовая адресация, слово — 4 байта (little-endian); чтение и запись за 1 такт | `rd`, `wr` |
+| MUX_MEM | шина MEM: данные памяти или входного порта | `is_io` |
 
-Результат АЛУ (шина RES) идёт в регистры, A, ACC, AR, в кеш (данные для записи) и в выходной порт.
+Результат АЛУ (шина RES) идёт в регистры, A, ACC, AR, в память данных (данные для записи) и в выходной порт.
 
 ### ControlUnit
 
@@ -269,8 +268,7 @@ python machine.py <code_file> <input_file>
 - **μPC, μRET**: адрес микрокоманды и адрес возврата из общих микропрограмм чтения операндов.
 - **Microcode memory**: 96 микрокоманд по 49 бит.
 - **Next-address logic**: выбирает следующий μPC (μPC+1, адрес из микрокоманды, условие, opcode map,
-  mode map, μRET). Если обращение к памяти не готово (`ready = 0`), μPC и все защёлки не меняются —
-  процессор ждёт (это видно в журнале).
+  mode map, μRET).
 - **Write-back decode**: сигнал `wr_dst` пишет результат в регистр (если приёмник — регистр) или в память.
 
 ### Микрокод
@@ -295,21 +293,23 @@ add:    im=byte, latch_spec, next=DISP_MODE(SRC)  ; operand 1 -> A (via src_* ro
         im=byte, latch_spec, next=DISP_MODE(DST)  ; operand 2 -> B, its address -> AR
         L=B, R=A, alu=ADD, latch_flags, wr_dst, next=JUMP fetch
 src_abs: im=word, latch_imm, AR <- IM
-         mem_rd, A <- MEM, next=RET               ; waits here on a cache miss
+         mem_rd, A <- MEM, next=RET               ; data memory read: 1 tick
 ```
 
 ### Журнал
 
 Каждая строка — один такт: номер такта, μPC (с меткой микропрограммы), PC, регистры, A, B, ACC, AR,
-флаги и событие памяти. Перед каждой командой печатается её адрес и мнемоника. Пример ожидания кеша:
+флаги и событие памяти. Перед каждой командой печатается её адрес и мнемоника. Пример (`mov` в память и
+чтение обратно):
 
 ```text
---- [223] poly 3, #3, [272 + R1*4], #2, [272 + R2*4], #1, [272 + R3*4], R0
-...
-t=1616   uPC=19   PC=235  ... AR=280 ZNC=000
-t=1617   uPC=20   PC=235  ... AR=280 ZNC=000  | cache miss [280] waiting 1/10
-...
-t=1626   uPC=20   PC=235  ... B=5 ... AR=280  | cache miss [280] = 5 done 10/10
+t=53     uPC=22(addr_abs)     PC=552  ... AR=264 ZNC=000
+t=54     uPC=30               PC=552  ... AR=264 ZNC=000  | MEM[264] <- 53
+--- [552] mov [264], R0
+t=55     uPC=0(fetch)         PC=553  ... AR=264 ZNC=000
+t=56     uPC=28(mov)          PC=554  ... AR=264 ZNC=000
+t=57     uPC=4(src_abs)       PC=558  ... AR=264 ZNC=000
+t=58     uPC=5                PC=558  ... AR=264 ZNC=000  | MEM[264] -> 53
 ```
 
 ## Тестирование
@@ -328,7 +328,7 @@ Golden-тесты: `tests/golden/*.yml`. В каждом файле: исход�
 | [add64](tests/golden/add64.yml) | 64-битное сложение двумя словами через `carry`, ввод/вывод в hex |
 | [is_prime](tests/golden/is_prime.yml) | алгоритм варианта |
 | [format_string](tests/golden/format_string.yml) | алгоритм варианта: `%d`, `%5d`, `%-5d` |
-| [linear_filter](tests/golden/linear_filter.yml) | кеш и команда `poly` |
+| [linear_filter](tests/golden/linear_filter.yml) | команда `poly` (переменное число аргументов) |
 | [recursion](tests/golden/recursion.yml) | рекурсия (factorial, fibonacci) |
 | [expressions](tests/golden/expressions.yml) | «любая форма — выражение» |
 
@@ -342,17 +342,6 @@ ruff format --check . && ruff check . && mypy
 
 CI (`.github/workflows/ci.yml`, `.gitlab-ci.yml`): форматирование и линтер (ruff, все правила, отключённые
 перечислены с причиной в `pyproject.toml`), mypy в строгом режиме, тесты.
-
-### Влияние кеша
-
-| Программа | Такты с кешем | Такты без кеша | Ускорение | Попадания / промахи |
-|---|---|---|---|---|
-| linear_filter (5 чисел) | 5232 | 6906 | 1.32× | 186 / 16 |
-| sort (5 чисел) | 8985 | 11820 | 1.32× | 315 / 41 |
-| is_prime (283) | 3891 | 5268 | 1.35× | 153 / 0 |
-| recursion | 20781 | 27945 | 1.34× | 796 / 24 |
-
-Запись сквозная, поэтому каждая запись стоит 10 тактов и с кешем, и без; кеш ускоряет чтения.
 
 ### Пример использования
 
@@ -368,5 +357,5 @@ $ cat hello.bin.lst
   ...
 $ python machine.py hello.bin empty.txt
 Hello, World!
-stop: halt; ticks=2957, instructions=330, cache_hits=115, cache_misses=18
+stop: halt; ticks=2246, instructions=330
 ```

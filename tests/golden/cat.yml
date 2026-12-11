@@ -49,183 +49,183 @@ out_log: |
   t=17     uPC=1(src_reg)       PC=16    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=0 ACC=0 AR=0 ZNC=100
   t=18     uPC=53               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4096 A=0 B=4096 ACC=0 AR=0 ZNC=100
   t=19     uPC=54               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
-  t=20     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 1/10
-  t=21     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 2/10
-  t=22     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 3/10
-  t=23     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 4/10
-  t=24     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 5/10
-  t=25     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 6/10
-  t=26     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 7/10
-  t=27     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 8/10
-  t=28     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] waiting 9/10
-  t=29     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | cache write [4092] = 0 done 10/10
+  t=20     uPC=55               PC=16    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100  | MEM[4092] <- 0
   --- [16] mov #1, R0
-  t=30     uPC=0(fetch)         PC=17    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
-  t=31     uPC=28(mov)          PC=18    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
-  t=32     uPC=2(src_imm)       PC=22    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
-  t=33     uPC=3                PC=22    R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=100
-  t=34     uPC=29               PC=23    R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=100
-  t=35     uPC=21(addr_reg)     PC=23    R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=100
-  t=36     uPC=30               PC=23    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=000
+  t=21     uPC=0(fetch)         PC=17    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=22     uPC=28(mov)          PC=18    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=23     uPC=2(src_imm)       PC=22    R0=0 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=100
+  t=24     uPC=3                PC=22    R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=100
+  t=25     uPC=29               PC=23    R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=100
+  t=26     uPC=21(addr_reg)     PC=23    R0=0 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=100
+  t=27     uPC=30               PC=23    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=000
   --- [23] cmp #0, R0
-  t=37     uPC=0(fetch)         PC=24    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=000
-  t=38     uPC=49(cmp)          PC=25    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=000
-  t=39     uPC=2(src_imm)       PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=000
-  t=40     uPC=3                PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=000
-  t=41     uPC=50               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=000
-  t=42     uPC=12(dst_reg)      PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=43     uPC=51               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=28     uPC=0(fetch)         PC=24    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=000
+  t=29     uPC=49(cmp)          PC=25    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=000
+  t=30     uPC=2(src_imm)       PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4096 ACC=0 AR=4092 ZNC=000
+  t=31     uPC=3                PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=000
+  t=32     uPC=50               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4096 ACC=0 AR=4092 ZNC=000
+  t=33     uPC=12(dst_reg)      PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=34     uPC=51               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
   --- [30] beq #63
-  t=44     uPC=0(fetch)         PC=31    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=45     uPC=64(beq)          PC=32    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=46     uPC=2(src_imm)       PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=47     uPC=3                PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=48     uPC=65               PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=35     uPC=0(fetch)         PC=31    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=36     uPC=64(beq)          PC=32    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=37     uPC=2(src_imm)       PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=38     uPC=3                PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=39     uPC=65               PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
   --- [36] mov [128], R0
-  t=49     uPC=0(fetch)         PC=37    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=50     uPC=28(mov)          PC=38    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=51     uPC=4(src_abs)       PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=128 ZNC=000
-  t=52     uPC=5                PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000  | IN  72 'H'
-  t=53     uPC=29               PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
-  t=54     uPC=21(addr_reg)     PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
-  t=55     uPC=30               PC=43    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
+  t=40     uPC=0(fetch)         PC=37    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=41     uPC=28(mov)          PC=38    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=42     uPC=4(src_abs)       PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=128 ZNC=000
+  t=43     uPC=5                PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000  | IN  72 'H'
+  t=44     uPC=29               PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
+  t=45     uPC=21(addr_reg)     PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
+  t=46     uPC=30               PC=43    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
   --- [43] mov R0, [132]
-  t=56     uPC=0(fetch)         PC=44    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
-  t=57     uPC=28(mov)          PC=45    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
-  t=58     uPC=1(src_reg)       PC=45    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
-  t=59     uPC=29               PC=46    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
-  t=60     uPC=22(addr_abs)     PC=50    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
-  t=61     uPC=30               PC=50    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000  | OUT 72 'H'
+  t=47     uPC=0(fetch)         PC=44    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
+  t=48     uPC=28(mov)          PC=45    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
+  t=49     uPC=1(src_reg)       PC=45    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
+  t=50     uPC=29               PC=46    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=128 ZNC=000
+  t=51     uPC=22(addr_abs)     PC=50    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
+  t=52     uPC=30               PC=50    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000  | OUT 72 'H'
   --- [50] mov R0, [R4 + 0]
-  t=62     uPC=0(fetch)         PC=51    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
-  t=63     uPC=28(mov)          PC=52    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
-  t=64     uPC=1(src_reg)       PC=52    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
-  t=65     uPC=29               PC=53    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
-  t=66     uPC=23(addr_off)     PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=132 ZNC=000
-  t=67     uPC=24               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000
-  t=68     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 1/10
-  t=69     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 2/10
-  t=70     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 3/10
-  t=71     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 4/10
-  t=72     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 5/10
-  t=73     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 6/10
-  t=74     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 7/10
-  t=75     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 8/10
-  t=76     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 9/10
-  t=77     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] = 72 done 10/10
+  t=53     uPC=0(fetch)         PC=51    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
+  t=54     uPC=28(mov)          PC=52    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
+  t=55     uPC=1(src_reg)       PC=52    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
+  t=56     uPC=29               PC=53    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=1 ACC=0 AR=132 ZNC=000
+  t=57     uPC=23(addr_off)     PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=132 ZNC=000
+  t=58     uPC=24               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000
+  t=59     uPC=30               PC=57    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000  | MEM[4092] <- 72
   --- [57] jmp #16
-  t=78     uPC=0(fetch)         PC=58    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000
-  t=79     uPC=62(jmp)          PC=59    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000
-  t=80     uPC=2(src_imm)       PC=63    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000
-  t=81     uPC=3                PC=63    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
-  t=82     uPC=63               PC=16    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=60     uPC=0(fetch)         PC=58    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000
+  t=61     uPC=62(jmp)          PC=59    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000
+  t=62     uPC=2(src_imm)       PC=63    R0=72 R1=0 R2=0 R3=0 R4=4092 A=72 B=4092 ACC=0 AR=4092 ZNC=000
+  t=63     uPC=3                PC=63    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=64     uPC=63               PC=16    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
   --- [16] mov #1, R0
-  t=83     uPC=0(fetch)         PC=17    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
-  t=84     uPC=28(mov)          PC=18    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
-  t=85     uPC=2(src_imm)       PC=22    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
-  t=86     uPC=3                PC=22    R0=72 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=87     uPC=29               PC=23    R0=72 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=88     uPC=21(addr_reg)     PC=23    R0=72 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=89     uPC=30               PC=23    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=65     uPC=0(fetch)         PC=17    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=66     uPC=28(mov)          PC=18    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=67     uPC=2(src_imm)       PC=22    R0=72 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=68     uPC=3                PC=22    R0=72 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=69     uPC=29               PC=23    R0=72 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=70     uPC=21(addr_reg)     PC=23    R0=72 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=71     uPC=30               PC=23    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
   --- [23] cmp #0, R0
-  t=90     uPC=0(fetch)         PC=24    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=91     uPC=49(cmp)          PC=25    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=92     uPC=2(src_imm)       PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=93     uPC=3                PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
-  t=94     uPC=50               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
-  t=95     uPC=12(dst_reg)      PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=96     uPC=51               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=72     uPC=0(fetch)         PC=24    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=73     uPC=49(cmp)          PC=25    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=74     uPC=2(src_imm)       PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=75     uPC=3                PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
+  t=76     uPC=50               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
+  t=77     uPC=12(dst_reg)      PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=78     uPC=51               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
   --- [30] beq #63
-  t=97     uPC=0(fetch)         PC=31    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=98     uPC=64(beq)          PC=32    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=99     uPC=2(src_imm)       PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=100    uPC=3                PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=101    uPC=65               PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=79     uPC=0(fetch)         PC=31    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=80     uPC=64(beq)          PC=32    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=81     uPC=2(src_imm)       PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=82     uPC=3                PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=83     uPC=65               PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
   --- [36] mov [128], R0
-  t=102    uPC=0(fetch)         PC=37    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=103    uPC=28(mov)          PC=38    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=104    uPC=4(src_abs)       PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=128 ZNC=000
-  t=105    uPC=5                PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000  | IN  101 'e'
-  t=106    uPC=29               PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
-  t=107    uPC=21(addr_reg)     PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
-  t=108    uPC=30               PC=43    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
+  t=84     uPC=0(fetch)         PC=37    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=85     uPC=28(mov)          PC=38    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=86     uPC=4(src_abs)       PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=128 ZNC=000
+  t=87     uPC=5                PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000  | IN  101 'e'
+  t=88     uPC=29               PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
+  t=89     uPC=21(addr_reg)     PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
+  t=90     uPC=30               PC=43    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
   --- [43] mov R0, [132]
-  t=109    uPC=0(fetch)         PC=44    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
-  t=110    uPC=28(mov)          PC=45    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
-  t=111    uPC=1(src_reg)       PC=45    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
-  t=112    uPC=29               PC=46    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
-  t=113    uPC=22(addr_abs)     PC=50    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
-  t=114    uPC=30               PC=50    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000  | OUT 101 'e'
+  t=91     uPC=0(fetch)         PC=44    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
+  t=92     uPC=28(mov)          PC=45    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
+  t=93     uPC=1(src_reg)       PC=45    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
+  t=94     uPC=29               PC=46    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=128 ZNC=000
+  t=95     uPC=22(addr_abs)     PC=50    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
+  t=96     uPC=30               PC=50    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000  | OUT 101 'e'
   --- [50] mov R0, [R4 + 0]
-  t=115    uPC=0(fetch)         PC=51    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
-  t=116    uPC=28(mov)          PC=52    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
-  t=117    uPC=1(src_reg)       PC=52    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
-  t=118    uPC=29               PC=53    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
-  t=119    uPC=23(addr_off)     PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=132 ZNC=000
-  t=120    uPC=24               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000
-  t=121    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 1/10
-  t=122    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 2/10
-  t=123    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 3/10
-  t=124    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 4/10
-  t=125    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 5/10
-  t=126    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 6/10
-  t=127    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 7/10
-  t=128    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 8/10
-  t=129    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 9/10
-  t=130    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] = 101 done 10/10
+  t=97     uPC=0(fetch)         PC=51    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
+  t=98     uPC=28(mov)          PC=52    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
+  t=99     uPC=1(src_reg)       PC=52    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
+  t=100    uPC=29               PC=53    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=1 ACC=0 AR=132 ZNC=000
+  t=101    uPC=23(addr_off)     PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=132 ZNC=000
+  t=102    uPC=24               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000
+  t=103    uPC=30               PC=57    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000  | MEM[4092] <- 101
   --- [57] jmp #16
-  t=131    uPC=0(fetch)         PC=58    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000
-  t=132    uPC=62(jmp)          PC=59    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000
-  t=133    uPC=2(src_imm)       PC=63    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000
-  t=134    uPC=3                PC=63    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
-  t=135    uPC=63               PC=16    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=104    uPC=0(fetch)         PC=58    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000
+  t=105    uPC=62(jmp)          PC=59    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000
+  t=106    uPC=2(src_imm)       PC=63    R0=101 R1=0 R2=0 R3=0 R4=4092 A=101 B=4092 ACC=0 AR=4092 ZNC=000
+  t=107    uPC=3                PC=63    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=108    uPC=63               PC=16    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
   --- [16] mov #1, R0
-  t=136    uPC=0(fetch)         PC=17    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
-  t=137    uPC=28(mov)          PC=18    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
-  t=138    uPC=2(src_imm)       PC=22    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
-  t=139    uPC=3                PC=22    R0=101 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=140    uPC=29               PC=23    R0=101 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=141    uPC=21(addr_reg)     PC=23    R0=101 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=142    uPC=30               PC=23    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=109    uPC=0(fetch)         PC=17    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=110    uPC=28(mov)          PC=18    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=111    uPC=2(src_imm)       PC=22    R0=101 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=112    uPC=3                PC=22    R0=101 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=113    uPC=29               PC=23    R0=101 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=114    uPC=21(addr_reg)     PC=23    R0=101 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=115    uPC=30               PC=23    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
   --- [23] cmp #0, R0
-  t=143    uPC=0(fetch)         PC=24    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=144    uPC=49(cmp)          PC=25    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=145    uPC=2(src_imm)       PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
-  t=146    uPC=3                PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
-  t=147    uPC=50               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
-  t=148    uPC=12(dst_reg)      PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=149    uPC=51               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=116    uPC=0(fetch)         PC=24    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=117    uPC=49(cmp)          PC=25    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=118    uPC=2(src_imm)       PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=119    uPC=3                PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
+  t=120    uPC=50               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
+  t=121    uPC=12(dst_reg)      PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=122    uPC=51               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
   --- [30] beq #63
-  t=150    uPC=0(fetch)         PC=31    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=151    uPC=64(beq)          PC=32    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=152    uPC=2(src_imm)       PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
-  t=153    uPC=3                PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=154    uPC=65               PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=123    uPC=0(fetch)         PC=31    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=124    uPC=64(beq)          PC=32    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=125    uPC=2(src_imm)       PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=126    uPC=3                PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=127    uPC=65               PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
   --- [36] mov [128], R0
-  t=155    uPC=0(fetch)         PC=37    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=156    uPC=28(mov)          PC=38    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
-  t=157    uPC=4(src_abs)       PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=128 ZNC=000
-  t=158    uPC=5                PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000  | IN  108 'l'
-  t=159    uPC=29               PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
-  t=160    uPC=21(addr_reg)     PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
-  t=161    uPC=30               PC=43    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
+  t=128    uPC=0(fetch)         PC=37    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=129    uPC=28(mov)          PC=38    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=130    uPC=4(src_abs)       PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=128 ZNC=000
+  t=131    uPC=5                PC=42    R0=1 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000  | IN  108 'l'
+  t=132    uPC=29               PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
+  t=133    uPC=21(addr_reg)     PC=43    R0=1 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
+  t=134    uPC=30               PC=43    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
   --- [43] mov R0, [132]
-  t=162    uPC=0(fetch)         PC=44    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
-  t=163    uPC=28(mov)          PC=45    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
-  t=164    uPC=1(src_reg)       PC=45    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
-  t=165    uPC=29               PC=46    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
-  t=166    uPC=22(addr_abs)     PC=50    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
-  t=167    uPC=30               PC=50    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000  | OUT 108 'l'
+  t=135    uPC=0(fetch)         PC=44    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
+  t=136    uPC=28(mov)          PC=45    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
+  t=137    uPC=1(src_reg)       PC=45    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
+  t=138    uPC=29               PC=46    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=128 ZNC=000
+  t=139    uPC=22(addr_abs)     PC=50    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
+  t=140    uPC=30               PC=50    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000  | OUT 108 'l'
   --- [50] mov R0, [R4 + 0]
-  t=168    uPC=0(fetch)         PC=51    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
-  t=169    uPC=28(mov)          PC=52    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
-  t=170    uPC=1(src_reg)       PC=52    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
-  t=171    uPC=29               PC=53    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
-  t=172    uPC=23(addr_off)     PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=132 ZNC=000
-  t=173    uPC=24               PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000
-  t=174    uPC=30               PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 1/10
-  t=175    uPC=30               PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 2/10
-  t=176    uPC=30               PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 3/10
-  t=177    uPC=30               PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000  | cache write [4092] waiting 4/10
+  t=141    uPC=0(fetch)         PC=51    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
+  t=142    uPC=28(mov)          PC=52    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
+  t=143    uPC=1(src_reg)       PC=52    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
+  t=144    uPC=29               PC=53    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=1 ACC=0 AR=132 ZNC=000
+  t=145    uPC=23(addr_off)     PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=132 ZNC=000
+  t=146    uPC=24               PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000
+  t=147    uPC=30               PC=57    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000  | MEM[4092] <- 108
+  --- [57] jmp #16
+  t=148    uPC=0(fetch)         PC=58    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000
+  t=149    uPC=62(jmp)          PC=59    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000
+  t=150    uPC=2(src_imm)       PC=63    R0=108 R1=0 R2=0 R3=0 R4=4092 A=108 B=4092 ACC=0 AR=4092 ZNC=000
+  t=151    uPC=3                PC=63    R0=108 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=152    uPC=63               PC=16    R0=108 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  --- [16] mov #1, R0
+  t=153    uPC=0(fetch)         PC=17    R0=108 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=154    uPC=28(mov)          PC=18    R0=108 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=155    uPC=2(src_imm)       PC=22    R0=108 R1=0 R2=0 R3=0 R4=4092 A=16 B=4092 ACC=0 AR=4092 ZNC=000
+  t=156    uPC=3                PC=22    R0=108 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=157    uPC=29               PC=23    R0=108 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=158    uPC=21(addr_reg)     PC=23    R0=108 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=159    uPC=30               PC=23    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  --- [23] cmp #0, R0
+  t=160    uPC=0(fetch)         PC=24    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=161    uPC=49(cmp)          PC=25    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=162    uPC=2(src_imm)       PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=1 B=4092 ACC=0 AR=4092 ZNC=000
+  t=163    uPC=3                PC=29    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
+  t=164    uPC=50               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=4092 ACC=0 AR=4092 ZNC=000
+  t=165    uPC=12(dst_reg)      PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=166    uPC=51               PC=30    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  --- [30] beq #63
+  t=167    uPC=0(fetch)         PC=31    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=168    uPC=64(beq)          PC=32    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=169    uPC=2(src_imm)       PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=0 B=1 ACC=0 AR=4092 ZNC=000
+  t=170    uPC=3                PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  t=171    uPC=65               PC=36    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
+  --- [36] mov [128], R0
+  t=172    uPC=0(fetch)         PC=37    R0=1 R1=0 R2=0 R3=0 R4=4092 A=63 B=1 ACC=0 AR=4092 ZNC=000
   ...
-  stop: end of input; ticks=687, instructions=91, cache_hits=0, cache_misses=0
+  stop: end of input; ticks=570, instructions=91
