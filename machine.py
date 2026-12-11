@@ -26,9 +26,6 @@ from microcode import (
 
 logger = logging.getLogger(__name__)
 
-MEMORY_LATENCY = 10  # ticks for a data memory access (cache miss or write)
-CACHE_LINES = 16
-
 
 class EndOfInputError(Exception):
     """The input stream is empty: the simulation stops (stream IO)."""
@@ -38,55 +35,23 @@ class HaltedError(Exception):
     pass
 
 
-# ---------------------------------------------------------------- memory system
+# ---------------------------------------------------------------- memory and IO
 
 
 @dataclass
-class Cache:
-    """Direct-mapped, 16 lines x 1 word, write-through with write-allocate.
+class DataMemory:
+    """Single-port data memory, byte-addressed, little-endian words. One access = 1 tick."""
 
-    index = (address >> 2) & 15, tag = address >> 6.
-    A hit takes 1 tick. A miss or a write goes to data memory: 10 ticks.
-    """
+    cells: bytearray
 
-    memory: bytearray
-    valid: list[bool] = field(default_factory=lambda: [False] * CACHE_LINES)
-    tags: list[int] = field(default_factory=lambda: [0] * CACHE_LINES)
-    values: list[int] = field(default_factory=lambda: [0] * CACHE_LINES)
-    enabled: bool = True  # False: every read goes to memory (for comparison)
-    busy: int = 0  # ticks left for the current memory access
-    hits: int = 0
-    misses: int = 0
-
-    def _line(self, addr: int) -> tuple[int, int]:
-        return (addr >> 2) % CACHE_LINES, addr >> 6
-
-    def _mem_read(self, addr: int) -> int:
-        return to_signed(int.from_bytes(self.memory[addr : addr + 4], "little"))
-
-    def access(self, addr: int, write: bool, data: int) -> tuple[bool, int, str]:
-        """One tick of an access. Returns (ready, value read, note for the log)."""
-        assert addr % 4 == 0 and 0 <= addr < len(self.memory), f"bad address {addr}"
-        i, tag = self._line(addr)
-        hit = self.enabled and self.valid[i] and self.tags[i] == tag
-        if self.busy == 0:  # a new access starts
-            if not write and hit:
-                self.hits += 1
-                return True, self.values[i], f"cache hit  [{addr}] = {self.values[i]}"
-            if not write:
-                self.misses += 1
-            self.busy = MEMORY_LATENCY
-        self.busy -= 1
-        kind = "write" if write else "miss"
-        if self.busy > 0:
-            return False, 0, f"cache {kind} [{addr}] waiting {MEMORY_LATENCY - self.busy}/{MEMORY_LATENCY}"
-        self.valid[i], self.tags[i] = True, tag
+    def access(self, addr: int, write: bool, data: int) -> tuple[int, str]:
+        """Read or write one word. Returns (value on the bus, note for the log)."""
+        assert addr % 4 == 0 and 0 <= addr < len(self.cells), f"bad address {addr}"
         if write:
-            self.memory[addr : addr + 4] = (data & WORD_MASK).to_bytes(4, "little")
-            self.values[i] = data
-            return True, data, f"cache write [{addr}] = {data} done {MEMORY_LATENCY}/{MEMORY_LATENCY}"
-        self.values[i] = self._mem_read(addr)
-        return True, self.values[i], f"cache miss [{addr}] = {self.values[i]} done {MEMORY_LATENCY}/{MEMORY_LATENCY}"
+            self.cells[addr : addr + 4] = (data & WORD_MASK).to_bytes(4, "little")
+            return data, f"MEM[{addr}] <- {data}"
+        value = to_signed(int.from_bytes(self.cells[addr : addr + 4], "little"))
+        return value, f"MEM[{addr}] -> {value}"
 
 
 @dataclass
@@ -152,10 +117,10 @@ class DataPath:
     z: int = 0
     n: int = 0
     c: int = 0
-    cache: Cache = field(init=False)
+    mem: DataMemory = field(init=False)
 
     def __post_init__(self) -> None:
-        self.cache = Cache(self.memory)
+        self.mem = DataMemory(self.memory)
 
 
 @dataclass
@@ -201,8 +166,8 @@ class ControlUnit:
         dst_is_reg = (self.spec >> 5) == Mode.REG
         wr_reg = f("wr_reg") or (f("wr_dst") and dst_is_reg)
         wr_mem = f("mem_wr") or (f("wr_dst") and not dst_is_reg)
-        # --- memory access (cache or IO, chosen by the IO decoder)
-        ready, mem_bus = True, 0
+        # --- memory access (data memory or IO, chosen by the IO decoder)
+        mem_bus = 0
         if f("mem_rd") or wr_mem:
             if dp.ar == PORT_IN and f("mem_rd"):
                 mem_bus = dp.io.read()
@@ -211,11 +176,8 @@ class ControlUnit:
                 dp.io.write(res)
                 self.note = f"OUT {res & 0xFF} {chr(res & 0xFF)!r}"
             else:
-                ready, mem_bus, self.note = dp.cache.access(dp.ar, bool(wr_mem), res)
+                mem_bus, self.note = dp.mem.access(dp.ar, bool(wr_mem), res)
         # --- next micro-address
-        if not ready:
-            self.tick_no += 1
-            return  # stall: memory not ready, nothing is latched, uPC stays
         nxt = f("next")
         cond = [dp.z, dp.n, dp.c, int(self.cnt == 0), 1][f("cond")] ^ f("inv")
         if nxt == Next.JUMP or (nxt == Next.IF and cond):
@@ -267,21 +229,19 @@ class ControlUnit:
         )
 
 
-def simulate(  # noqa: PLR0913 -- all are simulation settings
+def simulate(
     code: bytes,
     data: bytes,
     inp: str,
     *,
     limit: int = 3_000_000,
     log_limit: int = 0,
-    cache: bool = True,
 ) -> tuple[str, list[str], dict[str, int]]:
     """Run until halt / end of input / tick limit. Returns (output, log lines, stats)."""
     memory = bytearray(DATA_MEM_SIZE)
     memory[: len(data)] = data
     io = IO([ord(ch) for ch in inp])
     cu = ControlUnit(code, DataPath(memory, io))
-    cu.dp.cache.enabled = cache
     log: list[str] = []
     stop = "tick limit"
     try:
@@ -302,8 +262,6 @@ def simulate(  # noqa: PLR0913 -- all are simulation settings
     stats = {
         "ticks": cu.tick_no,
         "instructions": cu.instr_no,
-        "cache_hits": cu.dp.cache.hits,
-        "cache_misses": cu.dp.cache.misses,
     }
     log.append(f"stop: {stop}; " + ", ".join(f"{k}={v}" for k, v in stats.items()))
     return output, log, stats

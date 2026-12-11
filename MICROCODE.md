@@ -6,8 +6,7 @@ their new values at the end of that tick.
 
 How to read the actions:
 - `IM[PC] (byte)` / `IM[PC..PC+3] (word)`: read 1 byte / 4 bytes of the current command from instruction memory
-- `MEM[AR]`: data memory (through the cache) at address AR. On a cache miss the same micro-instruction repeats
-  until the data arrives (about 10 ticks)
+- `MEM[AR]`: data memory at address AR (a read or a write takes 1 tick)
 - `R[SPEC.reg]`: the register named in the current operand byte; `SP` is R4
 - `DST`: the destination operand: a register if its mode is "register", otherwise `MEM[AR]`
 - `GOTO opcode map[opcode]`: jump to the recipe of the command that was just read (table 1)
@@ -165,7 +164,7 @@ How to read the actions:
 21 add        B + A → R0, flags → 00
 ```
 
-**`push R0`**, 6 ticks + 9 for the memory write:
+**`push R0`**, 6 ticks:
 ```
 00 fetch      opcode 02 → 34
 34 push       mode byte (R0) → mode map[REG, SRC] → 01, μRET = 35
@@ -185,12 +184,12 @@ How to read the actions:
 42            A → PC → 00             (equal: jump to L)
 ```
 
-**`call L`**, 8 ticks + 9 for the write:
+**`call L`**, 8 ticks:
 ```
 00 fetch → 4F → 02, 03 (L → A) → 50 SP → B → 51 B − 4 → SP, AR → 52 PC → MEM[AR] → 53 A → PC → 00
 ```
 
-**`ret`**, 5 ticks (+9 on a cache miss):
+**`ret`**, 5 ticks:
 ```
 00 fetch → 54 SP → B → 55 B → AR → 56 MEM[AR] → A → 57 A → PC, B + 4 → SP → 00
 ```

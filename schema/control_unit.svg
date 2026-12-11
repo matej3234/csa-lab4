@@ -106,7 +106,7 @@
 <polyline points="430,515 470,515" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="474" y="515" font-size="12" text-anchor="start" dominant-baseline="central">wr_reg → DataPath</text>
 <polyline points="430,537 470,537" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="474" y="537" font-size="12" text-anchor="start" dominant-baseline="central">wr (cache) → DataPath</text>
+<text x="474" y="537" font-size="12" text-anchor="start" dominant-baseline="central">wr_mem → DataPath</text>
 <polyline points="720,492 758,492" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="716" y="492" font-size="12" text-anchor="end" dominant-baseline="central">Z</text>
 <polyline points="720,511 758,511" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
@@ -114,11 +114,9 @@
 <polyline points="720,530 758,530" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="716" y="530" font-size="12" text-anchor="end" dominant-baseline="central">C</text>
 <polyline points="720,549 758,549" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="716" y="549" font-size="12" text-anchor="end" dominant-baseline="central">ready</text>
+<text x="716" y="549" font-size="12" text-anchor="end" dominant-baseline="central">cnt_zero</text>
 <polyline points="720,568 758,568" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="716" y="568" font-size="12" text-anchor="end" dominant-baseline="central">cnt_zero</text>
-<polyline points="720,587 758,587" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="716" y="587" font-size="12" text-anchor="end" dominant-baseline="central">1</text>
+<text x="716" y="568" font-size="12" text-anchor="end" dominant-baseline="central">1</text>
 <polyline points="796,540 838,540" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="1060,460 1060,540 982,540" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="910,565 910,590 1000,590" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
