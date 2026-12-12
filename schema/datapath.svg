@@ -2,7 +2,7 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c00000"/></marker></defs>
 <rect width="1210" height="730" fill="#fff"/>
 <polygon points="150,150 184,162.6 184,207.4 150,220" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="167.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold"></text>
+<text x="167.0" y="185.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 167.0 185.0)">MUX_RS</text>
 <line x1="167.0" y1="130" x2="167.0" y2="148" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="167.0" y="124" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">rs_sel</text>
 <rect x="230" y="120" width="110" height="130" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -11,7 +11,7 @@
 <line x1="285.0" y1="100" x2="285.0" y2="118" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="285.0" y="94" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">wr_reg</text>
 <polygon points="430,110 466,131.6 466,208.4 430,230" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="448.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">A</text>
+<text x="448.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 448.0 170.0)">MUX_A</text>
 <line x1="448.0" y1="90" x2="448.0" y2="108" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="448.0" y="84" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">a_sel</text>
 <rect x="530" y="145" width="60" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -19,7 +19,7 @@
 <line x1="560.0" y1="125" x2="560.0" y2="143" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="560.0" y="119" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_a</text>
 <polygon points="430,270 466,282.6 466,327.4 430,340" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="448.0" y="305.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">B</text>
+<text x="448.0" y="305.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 448.0 305.0)">MUX_B</text>
 <line x1="448.0" y1="250" x2="448.0" y2="268" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="448.0" y="244" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">b_sel</text>
 <rect x="530" y="285" width="60" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -31,11 +31,11 @@
 <line x1="560.0" y1="360" x2="560.0" y2="378" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="560.0" y="354" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_acc</text>
 <polygon points="700,90 736,113.4 736,196.6 700,220" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="718.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">R</text>
+<text x="718.0" y="155.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 718.0 155.0)">MUX_R</text>
 <line x1="718.0" y1="70" x2="718.0" y2="88" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="718.0" y="64" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">r_sel</text>
 <polygon points="700,270 736,301.5 736,413.5 700,445" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="718.0" y="357.5" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">L</text>
+<text x="718.0" y="357.5" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 718.0 357.5)">MUX_L</text>
 <line x1="718.0" y1="250" x2="718.0" y2="268" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="718.0" y="244" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">l_sel</text>
 <polygon points="800,110 890,175.0 890,305.0 800,370 800,260.79999999999995 827.0,240.0 800,219.2" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -47,7 +47,7 @@
 <line x1="1040.0" y1="100" x2="1040.0" y2="118" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="1040.0" y="94" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_flags</text>
 <polygon points="150,500 184,512.6 184,557.4 150,570" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="167.0" y="535.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold"></text>
+<text x="167.0" y="535.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 167.0 535.0)">MUX_AR</text>
 <line x1="167.0" y1="480" x2="167.0" y2="498" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="167.0" y="474" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">ar_sel</text>
 <rect x="230" y="515" width="70" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -62,7 +62,7 @@
 <rect x="200" y="620" width="120" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="260.0" y="645.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">IO decoder</text>
 <polygon points="640,500 674,516.2 674,573.8 640,590" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="657.0" y="545.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold"></text>
+<text x="657.0" y="545.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 657.0 545.0)">MUX_MEM</text>
 <line x1="657.0" y1="480" x2="657.0" y2="498" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="657.0" y="474" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">is_io</text>
 <rect x="540" y="620" width="120" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -74,19 +74,19 @@
 <line x1="845.0" y1="600" x2="845.0" y2="618" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
 <text x="845.0" y="594" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">wr_out</text>
 <polyline points="120,165 148,165" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="116" y="165" font-size="12" text-anchor="end" dominant-baseline="central">SPEC.reg</text>
+<text x="116" y="165" font-size="12" text-anchor="end" dominant-baseline="central">SPEC.reg (from CU)</text>
 <polyline points="120,205 148,205" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="116" y="205" font-size="12" text-anchor="end" dominant-baseline="central">4 (SP)</text>
 <polyline points="184,185 228,185" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="340,150 428,150" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="355,150 355,290 428,290" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="405,185 428,185" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="401" y="185" font-size="12" text-anchor="end" dominant-baseline="central">MEM</text>
+<text x="401" y="185" font-size="10" text-anchor="end" dominant-baseline="central">MEM bus</text>
 <polyline points="405,210 428,210" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="401" y="210" font-size="12" text-anchor="end" dominant-baseline="central">RES</text>
+<text x="401" y="210" font-size="10" text-anchor="end" dominant-baseline="central">RES bus</text>
 <polyline points="466,165 528,165" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="405,320 428,320" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="401" y="320" font-size="12" text-anchor="end" dominant-baseline="central">MEM</text>
+<text x="401" y="320" font-size="12" text-anchor="end" dominant-baseline="central">MEM bus</text>
 <polyline points="466,305 528,305" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="670,110 698,110" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="666" y="110" font-size="12" text-anchor="end" dominant-baseline="central">IMM</text>
@@ -97,7 +97,7 @@
 <polyline points="590,305 698,305" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="590,400 698,400" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="670,428 698,428" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="666" y="428" font-size="12" text-anchor="end" dominant-baseline="central">PC</text>
+<text x="666" y="428" font-size="12" text-anchor="end" dominant-baseline="central">PC (CU)</text>
 <polyline points="736,155 798,155" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="736,357 798,357" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="890,240 930,240" fill="none" stroke="#000" stroke-width="1.2"/>
@@ -112,7 +112,7 @@
 <polyline points="480,460 480,498" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="870,460 870,618" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="110,515 148,515" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="106" y="515" font-size="12" text-anchor="end" dominant-baseline="central">IM bus</text>
+<text x="106" y="515" font-size="12" text-anchor="end" dominant-baseline="central">IM bus (from CU)</text>
 <polyline points="184,535 228,535" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="300,535 320,535" fill="none" stroke="#000" stroke-width="1.2"/>
 <polyline points="320,535 378,535" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
@@ -120,7 +120,7 @@
 <polyline points="510,525 638,525" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="625,620 625,570 638,570" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="674,545 720,545" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="724" y="545" font-size="12" text-anchor="start" dominant-baseline="central">MEM</text>
+<text x="724" y="545" font-size="12" text-anchor="start" dominant-baseline="central">MEM bus</text>
 <circle cx="355" cy="150" r="3" fill="#000"/>
 <circle cx="650" cy="165" r="3" fill="#000"/>
 <circle cx="930" cy="240" r="3" fill="#000"/>
@@ -131,7 +131,8 @@
 <circle cx="870" cy="460" r="3" fill="#000"/>
 <circle cx="320" cy="535" r="3" fill="#000"/>
 <text x="30" y="30" font-size="16" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">DataPath</text>
-<text x="940" y="450" font-size="13" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">RES</text>
+<text x="940" y="450" font-size="13" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">RES bus (ALU result)</text>
 <text x="990" y="500" font-size="14" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">Memory and IO</text>
 <text x="260" y="688" font-size="13" fill="#c00000" text-anchor="middle" dominant-baseline="central">is_io · rd_in · wr_out</text>
+<text x="666" y="96" font-size="10" fill="#555" text-anchor="end" dominant-baseline="central">from CU</text>
 </svg>
