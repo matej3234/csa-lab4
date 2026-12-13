@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1210" height="730" viewBox="0 0 1210 730" font-family="Arial, Helvetica, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c00000"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c00000"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4fbf"/></marker></defs>
 <rect width="1210" height="730" fill="#fff"/>
 <polygon points="150,150 184,162.6 184,207.4 150,220" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="167.0" y="185.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 167.0 185.0)">MUX_RS</text>
@@ -8,8 +8,8 @@
 <rect x="230" y="120" width="110" height="130" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="285.0" y="177.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">R0–R4</text>
 <text x="285.0" y="193.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">(R4 = SP)</text>
-<line x1="285.0" y1="100" x2="285.0" y2="118" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="285.0" y="94" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">wr_reg</text>
+<line x1="285.0" y1="100" x2="285.0" y2="118" stroke="#1f4fbf" stroke-width="1" marker-end="url(#g)"/>
+<text x="285.0" y="94" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#1f4fbf">wr_reg (CU)</text>
 <polygon points="430,110 466,131.6 466,208.4 430,230" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="448.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 448.0 170.0)">MUX_A</text>
 <line x1="448.0" y1="90" x2="448.0" y2="108" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
@@ -41,7 +41,7 @@
 <polygon points="800,110 890,175.0 890,305.0 800,370 800,260.79999999999995 827.0,240.0 800,219.2" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="855.8" y="240.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">ALU</text>
 <line x1="845.0" y1="90" x2="845.0" y2="108" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="845.0" y="84" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">alu_op</text>
+<text x="845.0" y="84" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">alu</text>
 <rect x="980" y="120" width="120" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="1040.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Flags Z N C</text>
 <line x1="1040.0" y1="100" x2="1040.0" y2="118" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
@@ -57,22 +57,22 @@
 <rect x="380" y="500" width="130" height="80" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="445.0" y="532.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Data memory</text>
 <text x="445.0" y="548.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">4096 B, 1 tick</text>
-<line x1="420.0" y1="480" x2="420.0" y2="498" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="420.0" y="474" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">ram_rd / ram_wr</text>
+<line x1="420.0" y1="480" x2="420.0" y2="498" stroke="#1f4fbf" stroke-width="1" marker-end="url(#g)"/>
+<text x="420.0" y="474" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#1f4fbf">ram_rd / ram_wr</text>
 <rect x="200" y="620" width="120" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="260.0" y="645.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">IO decoder</text>
 <polygon points="640,500 674,516.2 674,573.8 640,590" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="657.0" y="545.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 657.0 545.0)">MUX_MEM</text>
-<line x1="657.0" y1="480" x2="657.0" y2="498" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="657.0" y="474" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">is_io</text>
+<line x1="657.0" y1="480" x2="657.0" y2="498" stroke="#1f4fbf" stroke-width="1" marker-end="url(#g)"/>
+<text x="657.0" y="474" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#1f4fbf">is_io</text>
 <rect x="540" y="620" width="120" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="600.0" y="640.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Input 0x80</text>
-<line x1="600.0" y1="680" x2="600.0" y2="662" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="600.0" y="687" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">rd_in</text>
+<line x1="600.0" y1="680" x2="600.0" y2="662" stroke="#1f4fbf" stroke-width="1" marker-end="url(#g)"/>
+<text x="600.0" y="687" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#1f4fbf">rd_in</text>
 <rect x="780" y="620" width="130" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="845.0" y="640.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Output 0x84</text>
-<line x1="845.0" y1="600" x2="845.0" y2="618" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="845.0" y="594" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">wr_out</text>
+<line x1="845.0" y1="600" x2="845.0" y2="618" stroke="#1f4fbf" stroke-width="1" marker-end="url(#g)"/>
+<text x="845.0" y="594" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#1f4fbf">wr_out</text>
 <polyline points="120,165 148,165" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="116" y="165" font-size="12" text-anchor="end" dominant-baseline="central">SPEC.reg (from CU)</text>
 <polyline points="120,205 148,205" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
@@ -133,8 +133,11 @@
 <text x="30" y="30" font-size="16" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">DataPath</text>
 <text x="940" y="450" font-size="13" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">RES bus (ALU result)</text>
 <text x="990" y="500" font-size="14" fill="#000" text-anchor="start" dominant-baseline="central" font-weight="bold">Memory and IO</text>
-<text x="260" y="688" font-size="13" fill="#c00000" text-anchor="middle" dominant-baseline="central">is_io · rd_in · wr_out · ram_rd · ram_wr</text>
+<text x="260" y="688" font-size="13" fill="#1f4fbf" text-anchor="middle" dominant-baseline="central">is_io · rd_in · wr_out · ram_rd · ram_wr</text>
 <text x="666" y="96" font-size="10" fill="#555" text-anchor="end" dominant-baseline="central">from CU</text>
 <line x1="180" y1="645" x2="198" y2="645" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="176" y="645" font-size="11" text-anchor="end" dominant-baseline="central" fill="#c00000">mem_rd · wr_mem (CU)</text>
+<text x="176" y="638" font-size="11" text-anchor="end" dominant-baseline="central" fill="#c00000">mem_rd</text>
+<text x="176" y="653" font-size="11" text-anchor="end" dominant-baseline="central" fill="#1f4fbf">wr_mem (CU)</text>
+<text x="30" y="706" font-size="11" fill="#c00000" text-anchor="start" dominant-baseline="central">red = field of the current microinstruction</text>
+<text x="30" y="721" font-size="11" fill="#1f4fbf" text-anchor="start" dominant-baseline="central">blue = made by a logic block (IO decoder, Write-back decode in CU)</text>
 </svg>

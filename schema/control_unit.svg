@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1250" height="630" viewBox="0 0 1250 630" font-family="Arial, Helvetica, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c00000"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c00000"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4fbf"/></marker></defs>
 <rect width="1250" height="630" fill="#fff"/>
 <polygon points="60,80 96,103.4 96,186.6 60,210" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="78.0" y="145.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 78.0 145.0)">MUX_PC</text>
@@ -36,19 +36,17 @@
 <text x="820.0" y="114" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">role</text>
 <polygon points="930,60 966,92.4 966,207.6 930,240" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="948.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 948.0 150.0)">MUX_μPC</text>
-<line x1="948.0" y1="40" x2="948.0" y2="58" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="948.0" y="34" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">mupc_sel</text>
+<line x1="948.0" y1="40" x2="948.0" y2="58" stroke="#1f4fbf" stroke-width="1" marker-end="url(#g)"/>
+<text x="948.0" y="34" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#1f4fbf">mupc_sel (from next-address logic)</text>
 <rect x="1000" y="130" width="60" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="1030.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">μPC</text>
-<line x1="1030.0" y1="110" x2="1030.0" y2="128" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="1030.0" y="104" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_mupc</text>
 <rect x="860" y="209" width="50" height="26" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="885.0" y="222.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">μRET</text>
-<line x1="885.0" y1="255" x2="885.0" y2="237" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="885.0" y="262" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">latch_ret</text>
+<line x1="885.0" y1="255" x2="885.0" y2="237" stroke="#1f4fbf" stroke-width="1" marker-end="url(#g)"/>
+<text x="885.0" y="262" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#1f4fbf">latch_ret</text>
 <rect x="960" y="380" width="200" height="80" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="1060.0" y="412.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Microcode memory</text>
-<text x="1060.0" y="428.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">signals | next | cond | addr</text>
+<text x="1060.0" y="428.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">signals | next | cond | inv | addr</text>
 <rect x="260" y="500" width="170" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="345.0" y="517.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Write-back</text>
 <text x="345.0" y="533.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">decode</text>
@@ -57,7 +55,7 @@
 <polygon points="760,480 796,501.6 796,578.4 760,600" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="778.0" y="540.0" font-size="11" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 778.0 540.0)">MUX_COND</text>
 <line x1="778.0" y1="460" x2="778.0" y2="478" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="778.0" y="454" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">cond_sel</text>
+<text x="778.0" y="454" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#c00000">cond</text>
 <rect x="840" y="515" width="140" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="910.0" y="532.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Next-address</text>
 <text x="910.0" y="548.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">logic</text>
@@ -102,9 +100,9 @@
 <polyline points="200,525 258,525" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="196" y="525" font-size="12" text-anchor="end" dominant-baseline="central">SPEC.mode</text>
 <polyline points="430,515 470,515" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="474" y="515" font-size="12" text-anchor="start" dominant-baseline="central">wr_reg → DataPath</text>
+<text x="474" y="515" font-size="12" fill="#1f4fbf" text-anchor="start" dominant-baseline="central">wr_reg → DataPath</text>
 <polyline points="430,537 470,537" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="474" y="537" font-size="12" text-anchor="start" dominant-baseline="central">wr_mem → DataPath</text>
+<text x="474" y="537" font-size="12" fill="#1f4fbf" text-anchor="start" dominant-baseline="central">wr_mem → DataPath</text>
 <polyline points="720,492 758,492" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="716" y="492" font-size="12" text-anchor="end" dominant-baseline="central">Z</text>
 <polyline points="720,511 758,511" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
@@ -116,7 +114,7 @@
 <polyline points="796,540 838,540" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="1060,460 1060,540 982,540" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="910,565 910,590 1000,590" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="1004" y="590" font-size="12" text-anchor="start" dominant-baseline="central">mupc_sel</text>
+<text x="1004" y="590" font-size="12" fill="#1f4fbf" text-anchor="start" dominant-baseline="central">mupc_sel, latch_ret</text>
 <circle cx="230" cy="145" r="3" fill="#000"/>
 <circle cx="230" cy="75" r="3" fill="#000"/>
 <circle cx="450" cy="145" r="3" fill="#000"/>
@@ -142,4 +140,11 @@
 <text x="880" y="410" font-size="13" fill="#000" text-anchor="middle" dominant-baseline="central">addr</text>
 <text x="1068" y="500" font-size="13" fill="#000" text-anchor="start" dominant-baseline="central">next</text>
 <text x="413" y="135" font-size="11" fill="#000" text-anchor="start" dominant-baseline="central">IM bus</text>
+<text x="1066" y="150" font-size="11" fill="#555" text-anchor="start" dominant-baseline="central">written every tick</text>
+<text x="885" y="277" font-size="11" fill="#1f4fbf" text-anchor="middle" dominant-baseline="central">(next = DISP_MODE)</text>
+<line x1="340.0" y1="95" x2="340.0" y2="113" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
+<text x="340" y="89" font-size="11" fill="#c00000" text-anchor="middle" dominant-baseline="central">im (none / byte / word)</text>
+<text x="1070" y="478" font-size="11" fill="#c00000" text-anchor="start" dominant-baseline="central">halt → stop</text>
+<text x="30" y="598" font-size="11" fill="#c00000" text-anchor="start" dominant-baseline="central">red = field of the current microinstruction</text>
+<text x="30" y="614" font-size="11" fill="#1f4fbf" text-anchor="start" dominant-baseline="central">blue = made by a logic block from microinstruction fields and data</text>
 </svg>
