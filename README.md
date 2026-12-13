@@ -240,7 +240,7 @@ python machine.py <code_file> <input_file>
 
 | Элемент | Назначение | Сигналы |
 |---|---|---|
-| R0–R4 | регистры; номер читаемого/записываемого регистра — SPEC.reg или 4 (SP) | `rs_sel`, `wr_reg` |
+| R0–R4 | регистры; номер читаемого/записываемого регистра — SPEC.reg или 4 (SP). Чтение — без сигнала (через MUX_RS), запись — по `wr_reg` | `rs_sel`, `wr_reg` (от Write-back decode) |
 | A | значение операнда-источника | `a_sel` (регистр / MEM / RES), `latch_a` |
 | B | значение операнда-приёмника | `b_sel` (регистр / MEM), `latch_b` |
 | ACC | сумма для `poly` | `latch_acc` |
@@ -265,20 +265,20 @@ python machine.py <code_file> <input_file>
 - **Opcode map** и **Mode map** — ПЗУ, превращающие код команды / режим операнда (с шины IM, в том же такте,
   когда байт прочитан) в адрес микропрограммы. Mode map учитывает роль операнда (`role`: источник,
   приёмник, адрес приёмника).
-- **μPC, μRET**: адрес микрокоманды и адрес возврата из общих микропрограмм чтения операндов.
-- **Microcode memory**: 93 микрокоманды по 48 бит.
+- **μPC, μRET**: адрес микрокоманды и адрес возврата из общих микропрограмм чтения операндов. μPC записывается каждый такт, поэтому сигнала разрешения у него нет. μRET записывается, когда `next = DISP_MODE` (`latch_ret` формирует логика выбора следующего адреса).
+- **Microcode memory**: 93 микрокоманды по 47 бит.
 - **Next-address logic**: выбирает следующий μPC (μPC+1, адрес из микрокоманды, условие, opcode map,
   mode map, μRET).
-- **Write-back decode**: получает `wr_dst`, `wr_reg`, `mem_wr` из микрокоманды и SPEC.mode. Выдаёт `wr_reg` (запись в регистр) и `wr_mem` (запись в память): `wr_dst` уходит в регистр, если приёмник — регистр, иначе в память; `wr_reg` и `mem_wr` проходят напрямую (их используют push/pop/call/ret).
+- **Write-back decode**: получает поле `wr` микрокоманды и SPEC.mode, выдаёт `wr_reg` (запись в регистр) и `wr_mem` (запись в память). `wr` — куда писать результат RES: `none` — никуда; `reg` — в регистр (SP в push/pop/call/ret); `mem` — в память по AR (стек в push/call); `dst` — в операнд-приёмник: в регистр, если SPEC.mode = REG, иначе в память. `dst` нужен потому, что последняя микрокоманда команды общая для всех режимов адресации и не знает, где приёмник; это знает SPEC.
 
 ### Микрокод
 
-Формат микрокоманды (младшие биты первыми), 48 бит:
+Формат микрокоманды (младшие биты первыми), 47 бит:
 
 ```text
-im:2 latch_pc:1 pc_sel:2 latch_spec:1 latch_imm:1 latch_cnt:1 cnt_sel:1 rs_sel:1 wr_reg:1
+im:2 latch_pc:1 pc_sel:2 latch_spec:1 latch_imm:1 latch_cnt:1 cnt_sel:1 rs_sel:1
 a_sel:2 latch_a:1 b_sel:1 latch_b:1 latch_acc:1 l_sel:2 r_sel:2 alu:4 latch_flags:1
-ar_sel:1 latch_ar:1 mem_rd:1 mem_wr:1 wr_dst:1 halt:1 next:3 cond:2 inv:1 role:2 addr:8
+ar_sel:1 latch_ar:1 mem_rd:1 wr:2 halt:1 next:3 cond:2 inv:1 role:2 addr:8
 ```
 
 Полная таблица микропрограммы (адрес, код, метка, действие) и трассировки команд: [MICROCODE.md](MICROCODE.md).
@@ -291,7 +291,7 @@ ar_sel:1 latch_ar:1 mem_rd:1 mem_wr:1 wr_dst:1 halt:1 next:3 cond:2 inv:1 role:2
 fetch:  im=byte, PC+1, next=DISP_OP              ; opcode -> start of "add"
 add:    im=byte, latch_spec, next=DISP_MODE(SRC)  ; operand 1 -> A (via src_* routine)
         im=byte, latch_spec, next=DISP_MODE(DST)  ; operand 2 -> B, its address -> AR
-        L=B, R=A, alu=ADD, latch_flags, wr_dst, next=JUMP fetch
+        L=B, R=A, alu=ADD, latch_flags, wr=dst, next=JUMP fetch
 src_abs: im=word, AR <- IM
          mem_rd, A <- MEM, next=RET               ; data memory read: 1 tick
 ```

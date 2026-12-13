@@ -22,6 +22,7 @@ from microcode import (
     OPCODE_MAP,
     Alu,
     Next,
+    Wr,
 )
 from microcode import (
     field as uf,
@@ -164,8 +165,9 @@ class ControlUnit:
         res, z, n, c = alu(f("alu"), left, right)
         # --- write-back decoder: wr_dst goes to a register or to memory, by SPEC.mode
         dst_is_reg = (self.spec >> 5) == Mode.REG
-        wr_reg = f("wr_reg") or (f("wr_dst") and dst_is_reg)
-        wr_mem = f("mem_wr") or (f("wr_dst") and not dst_is_reg)
+        wr = f("wr")
+        wr_reg = wr == Wr.REG or (wr == Wr.DST and dst_is_reg)
+        wr_mem = wr == Wr.MEM or (wr == Wr.DST and not dst_is_reg)
         # --- memory access (data memory or IO, chosen by the IO decoder)
         mem_bus = 0
         if f("mem_rd") or wr_mem:

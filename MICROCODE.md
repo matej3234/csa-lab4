@@ -1,6 +1,6 @@
 # Микропрограмма (microcode)
 
-The microcode memory has 93 micro-instructions (addresses 00–5C), 48 bits each. Read it like the БЭВМ
+The microcode memory has 93 micro-instructions (addresses 00–5C), 47 bits each. Read it like the БЭВМ
 microprogram table: **address, code, label, action**. Every action happens in one tick, and the registers get
 their new values at the end of that tick.
 
@@ -52,99 +52,99 @@ How to read the actions:
 
 | Адрес | Микрокоманда | Метка | Действие |
 |---|---|---|---|
-| 00 | `0000300000005` | fetch | IM[PC] (byte) → opcode map; PC + 1 → PC; GOTO opcode map[opcode] |
-| 01 | `0000500002000` | src_reg | R[SPEC.reg] → A; GOTO μRET (back) |
+| 00 | `0000180000005` | fetch | IM[PC] (byte) → opcode map; PC + 1 → PC; GOTO opcode map[opcode] |
+| 01 | `0000280001000` | src_reg | R[SPEC.reg] → A; GOTO μRET (back) |
 | 02 | `000000000004E` | src_imm | IM[PC..PC+3] (word) → IMM; PC + 4 → PC |
-| 03 | `0000500C03000` |  | IMM → A; GOTO μRET (back) |
-| 04 | `000000800000E` | src_abs | IM[PC..PC+3] (word) → AR; PC + 4 → PC |
-| 05 | `0000510002800` |  | MEM[AR] → A; GOTO μRET (back) |
-| 06 | `000000000204E` | src_off | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → A |
-| 07 | `000000C000000` |  | A + IMM → AR |
-| 08 | `0000510002800` |  | MEM[AR] → A; GOTO μRET (back) |
-| 09 | `000000000204E` | src_idx | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → A |
-| 0A | `000000CE00000` |  | IMM + A×4 → AR |
-| 0B | `0000510002800` |  | MEM[AR] → A; GOTO μRET (back) |
-| 0C | `0000500008000` | dst_reg | R[SPEC.reg] → B; GOTO μRET (back) |
-| 0D | `000000800000E` | dst_abs | IM[PC..PC+3] (word) → AR; PC + 4 → PC |
-| 0E | `000051000C000` |  | MEM[AR] → B; GOTO μRET (back) |
-| 0F | `000000000804E` | dst_off | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → B |
-| 10 | `000000C020000` |  | B + IMM → AR |
-| 11 | `000051000C000` |  | MEM[AR] → B; GOTO μRET (back) |
-| 12 | `000000000804E` | dst_idx | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → B |
-| 13 | `000000CE20000` |  | IMM + B×4 → AR |
-| 14 | `000051000C000` |  | MEM[AR] → B; GOTO μRET (back) |
-| 15 | `0000500000000` | addr_reg | GOTO μRET (back) |
-| 16 | `000050800000E` | addr_abs | IM[PC..PC+3] (word) → AR; PC + 4 → PC; GOTO μRET (back) |
-| 17 | `000000000804E` | addr_off | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → B |
-| 18 | `000050C020000` |  | B + IMM → AR; GOTO μRET (back) |
-| 19 | `000000000804E` | addr_idx | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → B |
-| 1A | `000050CE20000` |  | IMM + B×4 → AR; GOTO μRET (back) |
-| 1B | `0000080000000` | bad_operand | HALT |
-| 1C | `0000400000025` | mov | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 1D; GOTO mode map[mode, SRC] |
-| 1D | `0008400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 1E; GOTO mode map[mode, ADDR] |
-| 1E | `0000142C80000` |  | A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
-| 1F | `0000400000025` | add | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 20; GOTO mode map[mode, SRC] |
-| 20 | `0004400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 21; GOTO mode map[mode, DST] |
-| 21 | `00001420A0000` |  | B + A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
-| 22 | `0000400000025` | sub | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 23; GOTO mode map[mode, SRC] |
-| 23 | `0004400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 24; GOTO mode map[mode, DST] |
-| 24 | `00001422A0000` |  | B − A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
-| 25 | `0000400000025` | mul | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 26; GOTO mode map[mode, SRC] |
-| 26 | `0004400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 27; GOTO mode map[mode, DST] |
-| 27 | `00001424A0000` |  | B × A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
-| 28 | `0000400000025` | div | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 29; GOTO mode map[mode, SRC] |
-| 29 | `0004400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 2A; GOTO mode map[mode, DST] |
-| 2A | `00001426A0000` |  | B / A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
-| 2B | `0000400000025` | mod | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 2C; GOTO mode map[mode, SRC] |
-| 2C | `0004400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 2D; GOTO mode map[mode, DST] |
-| 2D | `00001428A0000` |  | B mod A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
-| 2E | `0000400000025` | cmp | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 2F; GOTO mode map[mode, SRC] |
-| 2F | `0004400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 30; GOTO mode map[mode, DST] |
-| 30 | `00001022A0000` |  | B − A → flags Z, N, C; GOTO fetch @ 00 |
-| 31 | `0000400000025` | push | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 32; GOTO mode map[mode, SRC] |
-| 32 | `0000000008200` |  | SP → B |
-| 33 | `000000C320600` |  | B − 4 → SP, AR |
-| 34 | `0000120C80000` |  | A → MEM[AR]; GOTO fetch @ 00 |
-| 35 | `0000000008200` | pop | SP → B |
-| 36 | `000000CA20000` |  | B → AR |
-| 37 | `0000010002800` |  | MEM[AR] → A |
-| 38 | `0000000120600` |  | B + 4 → SP |
-| 39 | `0008400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 3A; GOTO mode map[mode, ADDR] |
-| 3A | `0000142C80000` |  | A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
-| 3B | `0000400000025` | jmp | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 3C; GOTO mode map[mode, SRC] |
-| 3C | `0000100000014` |  | A → PC; GOTO fetch @ 00 |
-| 3D | `0000400000025` | beq | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 3E; GOTO mode map[mode, SRC] |
-| 3E | `0002200000000` |  | if Z = 0 then GOTO fetch @ 00 |
-| 3F | `0000100000014` |  | A → PC; GOTO fetch @ 00 |
-| 40 | `0000400000025` | bne | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 41; GOTO mode map[mode, SRC] |
-| 41 | `0000200000000` |  | if Z = 1 then GOTO fetch @ 00 |
-| 42 | `0000100000014` |  | A → PC; GOTO fetch @ 00 |
-| 43 | `0000400000025` | blt | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 44; GOTO mode map[mode, SRC] |
-| 44 | `0002A00000000` |  | if N = 0 then GOTO fetch @ 00 |
-| 45 | `0000100000014` |  | A → PC; GOTO fetch @ 00 |
-| 46 | `0000400000025` | bge | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 47; GOTO mode map[mode, SRC] |
-| 47 | `0000A00000000` |  | if N = 1 then GOTO fetch @ 00 |
-| 48 | `0000100000014` |  | A → PC; GOTO fetch @ 00 |
-| 49 | `0000400000025` | bcs | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 4A; GOTO mode map[mode, SRC] |
-| 4A | `0003200000000` |  | if C = 0 then GOTO fetch @ 00 |
-| 4B | `0000100000014` |  | A → PC; GOTO fetch @ 00 |
-| 4C | `0000400000025` | call | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 4D; GOTO mode map[mode, SRC] |
-| 4D | `0000000008200` |  | SP → B |
-| 4E | `000000C320600` |  | B − 4 → SP, AR |
-| 4F | `0000020A60000` |  | PC → MEM[AR] |
-| 50 | `0000100000014` |  | A → PC; GOTO fetch @ 00 |
-| 51 | `0000000008200` | ret | SP → B |
-| 52 | `000000CA20000` |  | B → AR |
-| 53 | `0000010002800` |  | MEM[AR] → A |
-| 54 | `0000100120614` |  | A → PC; B + 4 → SP; GOTO fetch @ 00 |
-| 55 | `0000080000000` | halt | HALT |
-| 56 | `0000001010085` | poly | IM[PC] (byte) → CNT; PC + 1 → PC; 0 → ACC |
-| 57 | `0000400000025` | poly_loop | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 58; GOTO mode map[mode, SRC] |
-| 58 | `0004400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 59; GOTO mode map[mode, DST] |
-| 59 | `00000004A3180` |  | B × A → A; CNT − 1 → CNT |
-| 5A | `0573A000D0000` |  | ACC + A → ACC; if CNT ≠ 0 then GOTO poly_loop @ 57 |
-| 5B | `0008400000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 5C; GOTO mode map[mode, ADDR] |
-| 5C | `0000142A40000` |  | ACC → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
+| 03 | `0000280601800` |  | IMM → A; GOTO μRET (back) |
+| 04 | `000000400000E` | src_abs | IM[PC..PC+3] (word) → AR; PC + 4 → PC |
+| 05 | `0000288001400` |  | MEM[AR] → A; GOTO μRET (back) |
+| 06 | `000000000104E` | src_off | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → A |
+| 07 | `0000006000000` |  | A + IMM → AR |
+| 08 | `0000288001400` |  | MEM[AR] → A; GOTO μRET (back) |
+| 09 | `000000000104E` | src_idx | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → A |
+| 0A | `0000006700000` |  | IMM + A×4 → AR |
+| 0B | `0000288001400` |  | MEM[AR] → A; GOTO μRET (back) |
+| 0C | `0000280004000` | dst_reg | R[SPEC.reg] → B; GOTO μRET (back) |
+| 0D | `000000400000E` | dst_abs | IM[PC..PC+3] (word) → AR; PC + 4 → PC |
+| 0E | `0000288006000` |  | MEM[AR] → B; GOTO μRET (back) |
+| 0F | `000000000404E` | dst_off | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → B |
+| 10 | `0000006010000` |  | B + IMM → AR |
+| 11 | `0000288006000` |  | MEM[AR] → B; GOTO μRET (back) |
+| 12 | `000000000404E` | dst_idx | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → B |
+| 13 | `0000006710000` |  | IMM + B×4 → AR |
+| 14 | `0000288006000` |  | MEM[AR] → B; GOTO μRET (back) |
+| 15 | `0000280000000` | addr_reg | GOTO μRET (back) |
+| 16 | `000028400000E` | addr_abs | IM[PC..PC+3] (word) → AR; PC + 4 → PC; GOTO μRET (back) |
+| 17 | `000000000404E` | addr_off | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → B |
+| 18 | `0000286010000` |  | B + IMM → AR; GOTO μRET (back) |
+| 19 | `000000000404E` | addr_idx | IM[PC..PC+3] (word) → IMM; PC + 4 → PC; R[SPEC.reg] → B |
+| 1A | `0000286710000` |  | IMM + B×4 → AR; GOTO μRET (back) |
+| 1B | `0000040000000` | bad_operand | HALT |
+| 1C | `0000200000025` | mov | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 1D; GOTO mode map[mode, SRC] |
+| 1D | `0004200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 1E; GOTO mode map[mode, ADDR] |
+| 1E | `00000B1640000` |  | A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
+| 1F | `0000200000025` | add | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 20; GOTO mode map[mode, SRC] |
+| 20 | `0002200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 21; GOTO mode map[mode, DST] |
+| 21 | `00000B1050000` |  | B + A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
+| 22 | `0000200000025` | sub | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 23; GOTO mode map[mode, SRC] |
+| 23 | `0002200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 24; GOTO mode map[mode, DST] |
+| 24 | `00000B1150000` |  | B − A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
+| 25 | `0000200000025` | mul | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 26; GOTO mode map[mode, SRC] |
+| 26 | `0002200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 27; GOTO mode map[mode, DST] |
+| 27 | `00000B1250000` |  | B × A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
+| 28 | `0000200000025` | div | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 29; GOTO mode map[mode, SRC] |
+| 29 | `0002200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 2A; GOTO mode map[mode, DST] |
+| 2A | `00000B1350000` |  | B / A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
+| 2B | `0000200000025` | mod | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 2C; GOTO mode map[mode, SRC] |
+| 2C | `0002200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 2D; GOTO mode map[mode, DST] |
+| 2D | `00000B1450000` |  | B mod A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
+| 2E | `0000200000025` | cmp | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 2F; GOTO mode map[mode, SRC] |
+| 2F | `0002200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 30; GOTO mode map[mode, DST] |
+| 30 | `0000081150000` |  | B − A → flags Z, N, C; GOTO fetch @ 00 |
+| 31 | `0000200000025` | push | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 32; GOTO mode map[mode, SRC] |
+| 32 | `0000000004200` |  | SP → B |
+| 33 | `0000016190200` |  | B − 4 → SP, AR |
+| 34 | `00000A0640000` |  | A → MEM[AR]; GOTO fetch @ 00 |
+| 35 | `0000000004200` | pop | SP → B |
+| 36 | `0000006510000` |  | B → AR |
+| 37 | `0000008001400` |  | MEM[AR] → A |
+| 38 | `0000010090200` |  | B + 4 → SP |
+| 39 | `0004200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 3A; GOTO mode map[mode, ADDR] |
+| 3A | `00000B1640000` |  | A → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
+| 3B | `0000200000025` | jmp | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 3C; GOTO mode map[mode, SRC] |
+| 3C | `0000080000014` |  | A → PC; GOTO fetch @ 00 |
+| 3D | `0000200000025` | beq | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 3E; GOTO mode map[mode, SRC] |
+| 3E | `0001100000000` |  | if Z = 0 then GOTO fetch @ 00 |
+| 3F | `0000080000014` |  | A → PC; GOTO fetch @ 00 |
+| 40 | `0000200000025` | bne | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 41; GOTO mode map[mode, SRC] |
+| 41 | `0000100000000` |  | if Z = 1 then GOTO fetch @ 00 |
+| 42 | `0000080000014` |  | A → PC; GOTO fetch @ 00 |
+| 43 | `0000200000025` | blt | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 44; GOTO mode map[mode, SRC] |
+| 44 | `0001500000000` |  | if N = 0 then GOTO fetch @ 00 |
+| 45 | `0000080000014` |  | A → PC; GOTO fetch @ 00 |
+| 46 | `0000200000025` | bge | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 47; GOTO mode map[mode, SRC] |
+| 47 | `0000500000000` |  | if N = 1 then GOTO fetch @ 00 |
+| 48 | `0000080000014` |  | A → PC; GOTO fetch @ 00 |
+| 49 | `0000200000025` | bcs | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 4A; GOTO mode map[mode, SRC] |
+| 4A | `0001900000000` |  | if C = 0 then GOTO fetch @ 00 |
+| 4B | `0000080000014` |  | A → PC; GOTO fetch @ 00 |
+| 4C | `0000200000025` | call | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 4D; GOTO mode map[mode, SRC] |
+| 4D | `0000000004200` |  | SP → B |
+| 4E | `0000016190200` |  | B − 4 → SP, AR |
+| 4F | `0000020530000` |  | PC → MEM[AR] |
+| 50 | `0000080000014` |  | A → PC; GOTO fetch @ 00 |
+| 51 | `0000000004200` | ret | SP → B |
+| 52 | `0000006510000` |  | B → AR |
+| 53 | `0000008001400` |  | MEM[AR] → A |
+| 54 | `0000090090214` |  | A → PC; B + 4 → SP; GOTO fetch @ 00 |
+| 55 | `0000040000000` | halt | HALT |
+| 56 | `0000000808085` | poly | IM[PC] (byte) → CNT; PC + 1 → PC; 0 → ACC |
+| 57 | `0000200000025` | poly_loop | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 58; GOTO mode map[mode, SRC] |
+| 58 | `0002200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 59; GOTO mode map[mode, DST] |
+| 59 | `0000000251980` |  | B × A → A; CNT − 1 → CNT |
+| 5A | `02B9D00068000` |  | ACC + A → ACC; if CNT ≠ 0 then GOTO poly_loop @ 57 |
+| 5B | `0004200000025` |  | IM[PC] (byte) → SPEC; PC + 1 → PC; μRET ← 5C; GOTO mode map[mode, ADDR] |
+| 5C | `00000B1520000` |  | ACC → DST (register or MEM[AR]); flags Z, N, C; GOTO fetch @ 00 |
 
 
 ## Traces
