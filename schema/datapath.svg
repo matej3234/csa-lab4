@@ -136,5 +136,5 @@
 <text x="260" y="688" font-size="13" fill="#c00000" text-anchor="middle" dominant-baseline="central">is_io · rd_in · wr_out · rd_mem · wr_mem</text>
 <text x="666" y="96" font-size="10" fill="#555" text-anchor="end" dominant-baseline="central">from CU</text>
 <line x1="180" y1="645" x2="198" y2="645" stroke="#c00000" stroke-width="1" marker-end="url(#s)"/>
-<text x="176" y="645" font-size="11" text-anchor="end" dominant-baseline="central" fill="#c00000">mem_rd · mem_wr</text>
+<text x="176" y="645" font-size="11" text-anchor="end" dominant-baseline="central" fill="#c00000">mem_rd · wr_mem (CU)</text>
 </svg>
