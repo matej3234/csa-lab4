@@ -13,6 +13,9 @@ from pathlib import Path
 
 from isa import DATA_MEM_SIZE, PORT_IN, PORT_OUT, SP, WORD_MASK, Mode, decode, to_signed
 from microcode import (
+    IM_BYTE,
+    IM_NONE,
+    IM_WORD,
     LABEL_AT,
     MICROCODE,
     MODE_MAP,
@@ -73,15 +76,12 @@ class IO:
 # ---------------------------------------------------------------- ALU
 
 
-def alu(op: int, left: int, right: int, carry: int) -> tuple[int, int, int, int]:
+def alu(op: int, left: int, right: int) -> tuple[int, int, int, int]:
     """Returns (result, Z, N, C). The ALU works with exact integers, then wraps to 32 bits."""
     c = 0
     if op == Alu.ADD:
         exact = left + right
         c = int((left & WORD_MASK) + (right & WORD_MASK) > WORD_MASK)
-    elif op == Alu.ADC:
-        exact = left + right + carry
-        c = int((left & WORD_MASK) + (right & WORD_MASK) + carry > WORD_MASK)
     elif op == Alu.SUB:
         exact = left - right
     elif op == Alu.MUL:
@@ -154,14 +154,14 @@ class ControlUnit:
             raise HaltedError
         self.note = ""
         # --- instruction memory bus
-        im_size = {0: 0, 1: 1, 2: 4}[f("im")]
+        im_size = {IM_NONE: 0, IM_BYTE: 1, IM_WORD: 4}[f("im")]
         im = self.im_bus(im_size) if im_size else 0
         # --- data side, combinational
         reg_index = SP if f("rs_sel") else (self.spec >> 2) & 7
         reg_out = dp.regs[reg_index]
         left = [dp.a, dp.b, dp.acc, self.pc][f("l_sel")]
-        right = [self.imm, dp.a, 4, 0][f("r_sel")]
-        res, z, n, c = alu(f("alu"), left, right, dp.c)
+        right = [self.imm, dp.a, 4][f("r_sel")]
+        res, z, n, c = alu(f("alu"), left, right)
         # --- write-back decoder: wr_dst goes to a register or to memory, by SPEC.mode
         dst_is_reg = (self.spec >> 5) == Mode.REG
         wr_reg = f("wr_reg") or (f("wr_dst") and dst_is_reg)
@@ -179,7 +179,7 @@ class ControlUnit:
                 mem_bus, self.note = dp.mem.access(dp.ar, bool(wr_mem), res)
         # --- next micro-address
         nxt = f("next")
-        cond = [dp.z, dp.n, dp.c, int(self.cnt == 0), 1][f("cond")] ^ f("inv")
+        cond = [dp.z, dp.n, dp.c, int(self.cnt == 0)][f("cond")] ^ f("inv")
         if nxt == Next.JUMP or (nxt == Next.IF and cond):
             upc_next = f("addr")
         elif nxt == Next.DISP_OP:
@@ -188,7 +188,7 @@ class ControlUnit:
             upc_next = MODE_MAP[((im >> 5) & 7, f("role"))]
         elif nxt == Next.RET:
             upc_next = self.uret
-        else:
+        else:  # Next.NEXT, or Next.IF with a false condition
             upc_next = self.upc + 1
         # --- latch everything (end of tick)
         if f("latch_a"):
@@ -210,7 +210,7 @@ class ControlUnit:
         if f("latch_cnt"):
             self.cnt = (im & 7) if f("cnt_sel") == 0 else self.cnt - 1
         if f("latch_pc"):
-            self.pc = [self.pc + 1, self.pc + 4, self.imm, dp.a][f("pc_sel")]
+            self.pc = [self.pc + 1, self.pc + 4, dp.a][f("pc_sel")]
         if nxt == Next.DISP_MODE:
             self.uret = self.upc + 1
         if nxt == Next.DISP_OP:

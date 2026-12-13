@@ -32,7 +32,7 @@ out_code: |
      7 - 01200100000000         - mov #1, R0
     14 - 01004004010000         - mov R0, [260]
     21 - 01200100000000         - mov #1, R0
-    28 - 16400401000000         - cmp [260], R0
+    28 - 15400401000000         - cmp [260], R0
     35 - 222036000000           - bne #54 (.else1)
     41 - 01200C01000000         - mov #268, R0
     48 - 20203D000000           - jmp #61 (.endif2)
@@ -43,7 +43,7 @@ out_code: |
     63 - 302077010000           - call #375 (print-str)
     69 - 10200400000010         - add #4, R4
     76 - 01200100000000         - mov #1, R0
-    83 - 16400401000000         - cmp [260], R0
+    83 - 15400401000000         - cmp [260], R0
     90 - 22206D000000           - bne #109 (.else3)
     96 - 01200200000000         - mov #2, R0
    103 - 202074000000           - jmp #116 (.endif4)
@@ -63,7 +63,7 @@ out_code: |
    180 - 0200                   - push R0  ; loop result slot
   .loop5:
    182 - 01400801000000         - mov [264], R0
-   189 - 16200500000000         - cmp #5, R0
+   189 - 15200500000000         - cmp #5, R0
    196 - 2420EC000000           - bge #236 (.endloop6)
    202 - 01400801000000         - mov [264], R0
    209 - 10200100000000         - add #1, R0
@@ -108,7 +108,7 @@ out_code: |
    416 - 12200400000004         - mul #4, R1
    423 - 100004                 - add R0, R1
    426 - 01640000000000         - mov [R1 + 0], R0
-   433 - 16200000000000         - cmp #0, R0
+   433 - 15200000000000         - cmp #0, R0
    440 - 21200A020000           - beq #522 (.endloop8)
    446 - 01400001000000         - mov [256], R0
    453 - 0200                   - push R0
@@ -129,7 +129,7 @@ out_code: |
    531 - 31                     - ret
   print-num:
    532 - 01700400000000         - mov [R4 + 4], R0
-   539 - 16200000000000         - cmp #0, R0
+   539 - 15200000000000         - cmp #0, R0
    546 - 242059020000           - bge #601 (.else9)
    552 - 01202D00000000         - mov #45, R0
    559 - 01004084000000         - mov R0, [132]
@@ -141,7 +141,7 @@ out_code: |
    595 - 2020C1020000           - jmp #705 (.endif10)
   .else9:
    601 - 01200900000000         - mov #9, R0
-   608 - 16700400000000         - cmp [R4 + 4], R0
+   608 - 15700400000000         - cmp [R4 + 4], R0
    615 - 242090020000           - bge #656 (.else11)
    621 - 01700400000000         - mov [R4 + 4], R0
    628 - 13200A00000000         - div #10, R0
@@ -209,18 +209,18 @@ out_log: |
   t=27     uPC=30               PC=28    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=0 ACC=0 AR=260 ZNC=000
   --- [28] cmp [260], R0
   t=28     uPC=0(fetch)         PC=29    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=0 ACC=0 AR=260 ZNC=000
-  t=29     uPC=49(cmp)          PC=30    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=0 ACC=0 AR=260 ZNC=000
+  t=29     uPC=46(cmp)          PC=30    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=0 ACC=0 AR=260 ZNC=000
   t=30     uPC=4(src_abs)       PC=34    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=0 ACC=0 AR=260 ZNC=000
   t=31     uPC=5                PC=34    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=0 ACC=0 AR=260 ZNC=000  | MEM[260] -> 1
-  t=32     uPC=50               PC=35    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=0 ACC=0 AR=260 ZNC=000
+  t=32     uPC=47               PC=35    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=0 ACC=0 AR=260 ZNC=000
   t=33     uPC=12(dst_reg)      PC=35    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=1 ACC=0 AR=260 ZNC=000
-  t=34     uPC=51               PC=35    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=1 ACC=0 AR=260 ZNC=100
+  t=34     uPC=48               PC=35    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=1 ACC=0 AR=260 ZNC=100
   --- [35] bne #54
   t=35     uPC=0(fetch)         PC=36    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=1 ACC=0 AR=260 ZNC=100
-  t=36     uPC=67(bne)          PC=37    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=1 ACC=0 AR=260 ZNC=100
+  t=36     uPC=64(bne)          PC=37    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=1 ACC=0 AR=260 ZNC=100
   t=37     uPC=2(src_imm)       PC=41    R0=1 R1=0 R2=0 R3=0 R4=4096 A=1 B=1 ACC=0 AR=260 ZNC=100
   t=38     uPC=3                PC=41    R0=1 R1=0 R2=0 R3=0 R4=4096 A=54 B=1 ACC=0 AR=260 ZNC=100
-  t=39     uPC=68               PC=41    R0=1 R1=0 R2=0 R3=0 R4=4096 A=54 B=1 ACC=0 AR=260 ZNC=100
+  t=39     uPC=65               PC=41    R0=1 R1=0 R2=0 R3=0 R4=4096 A=54 B=1 ACC=0 AR=260 ZNC=100
   --- [41] mov #268, R0
   t=40     uPC=0(fetch)         PC=42    R0=1 R1=0 R2=0 R3=0 R4=4096 A=54 B=1 ACC=0 AR=260 ZNC=100
   t=41     uPC=28(mov)          PC=43    R0=1 R1=0 R2=0 R3=0 R4=4096 A=54 B=1 ACC=0 AR=260 ZNC=100
@@ -231,26 +231,26 @@ out_log: |
   t=46     uPC=30               PC=48    R0=268 R1=0 R2=0 R3=0 R4=4096 A=268 B=1 ACC=0 AR=260 ZNC=000
   --- [48] jmp #61
   t=47     uPC=0(fetch)         PC=49    R0=268 R1=0 R2=0 R3=0 R4=4096 A=268 B=1 ACC=0 AR=260 ZNC=000
-  t=48     uPC=62(jmp)          PC=50    R0=268 R1=0 R2=0 R3=0 R4=4096 A=268 B=1 ACC=0 AR=260 ZNC=000
+  t=48     uPC=59(jmp)          PC=50    R0=268 R1=0 R2=0 R3=0 R4=4096 A=268 B=1 ACC=0 AR=260 ZNC=000
   t=49     uPC=2(src_imm)       PC=54    R0=268 R1=0 R2=0 R3=0 R4=4096 A=268 B=1 ACC=0 AR=260 ZNC=000
   t=50     uPC=3                PC=54    R0=268 R1=0 R2=0 R3=0 R4=4096 A=61 B=1 ACC=0 AR=260 ZNC=000
-  t=51     uPC=63               PC=61    R0=268 R1=0 R2=0 R3=0 R4=4096 A=61 B=1 ACC=0 AR=260 ZNC=000
+  t=51     uPC=60               PC=61    R0=268 R1=0 R2=0 R3=0 R4=4096 A=61 B=1 ACC=0 AR=260 ZNC=000
   --- [61] push R0
   t=52     uPC=0(fetch)         PC=62    R0=268 R1=0 R2=0 R3=0 R4=4096 A=61 B=1 ACC=0 AR=260 ZNC=000
-  t=53     uPC=52(push)         PC=63    R0=268 R1=0 R2=0 R3=0 R4=4096 A=61 B=1 ACC=0 AR=260 ZNC=000
+  t=53     uPC=49(push)         PC=63    R0=268 R1=0 R2=0 R3=0 R4=4096 A=61 B=1 ACC=0 AR=260 ZNC=000
   t=54     uPC=1(src_reg)       PC=63    R0=268 R1=0 R2=0 R3=0 R4=4096 A=268 B=1 ACC=0 AR=260 ZNC=000
-  t=55     uPC=53               PC=63    R0=268 R1=0 R2=0 R3=0 R4=4096 A=268 B=4096 ACC=0 AR=260 ZNC=000
-  t=56     uPC=54               PC=63    R0=268 R1=0 R2=0 R3=0 R4=4092 A=268 B=4096 ACC=0 AR=4092 ZNC=000
-  t=57     uPC=55               PC=63    R0=268 R1=0 R2=0 R3=0 R4=4092 A=268 B=4096 ACC=0 AR=4092 ZNC=000  | MEM[4092] <- 268
+  t=55     uPC=50               PC=63    R0=268 R1=0 R2=0 R3=0 R4=4096 A=268 B=4096 ACC=0 AR=260 ZNC=000
+  t=56     uPC=51               PC=63    R0=268 R1=0 R2=0 R3=0 R4=4092 A=268 B=4096 ACC=0 AR=4092 ZNC=000
+  t=57     uPC=52               PC=63    R0=268 R1=0 R2=0 R3=0 R4=4092 A=268 B=4096 ACC=0 AR=4092 ZNC=000  | MEM[4092] <- 268
   --- [63] call #375
   t=58     uPC=0(fetch)         PC=64    R0=268 R1=0 R2=0 R3=0 R4=4092 A=268 B=4096 ACC=0 AR=4092 ZNC=000
-  t=59     uPC=79(call)         PC=65    R0=268 R1=0 R2=0 R3=0 R4=4092 A=268 B=4096 ACC=0 AR=4092 ZNC=000
+  t=59     uPC=76(call)         PC=65    R0=268 R1=0 R2=0 R3=0 R4=4092 A=268 B=4096 ACC=0 AR=4092 ZNC=000
   t=60     uPC=2(src_imm)       PC=69    R0=268 R1=0 R2=0 R3=0 R4=4092 A=268 B=4096 ACC=0 AR=4092 ZNC=000
   t=61     uPC=3                PC=69    R0=268 R1=0 R2=0 R3=0 R4=4092 A=375 B=4096 ACC=0 AR=4092 ZNC=000
-  t=62     uPC=80               PC=69    R0=268 R1=0 R2=0 R3=0 R4=4092 A=375 B=4092 ACC=0 AR=4092 ZNC=000
-  t=63     uPC=81               PC=69    R0=268 R1=0 R2=0 R3=0 R4=4088 A=375 B=4092 ACC=0 AR=4088 ZNC=000
-  t=64     uPC=82               PC=69    R0=268 R1=0 R2=0 R3=0 R4=4088 A=375 B=4092 ACC=0 AR=4088 ZNC=000  | MEM[4088] <- 69
-  t=65     uPC=83               PC=375   R0=268 R1=0 R2=0 R3=0 R4=4088 A=375 B=4092 ACC=0 AR=4088 ZNC=000
+  t=62     uPC=77               PC=69    R0=268 R1=0 R2=0 R3=0 R4=4092 A=375 B=4092 ACC=0 AR=4092 ZNC=000
+  t=63     uPC=78               PC=69    R0=268 R1=0 R2=0 R3=0 R4=4088 A=375 B=4092 ACC=0 AR=4088 ZNC=000
+  t=64     uPC=79               PC=69    R0=268 R1=0 R2=0 R3=0 R4=4088 A=375 B=4092 ACC=0 AR=4088 ZNC=000  | MEM[4088] <- 69
+  t=65     uPC=80               PC=375   R0=268 R1=0 R2=0 R3=0 R4=4088 A=375 B=4092 ACC=0 AR=4088 ZNC=000
   --- [375] mov #0, R0
   t=66     uPC=0(fetch)         PC=376   R0=268 R1=0 R2=0 R3=0 R4=4088 A=375 B=4092 ACC=0 AR=4088 ZNC=000
   t=67     uPC=28(mov)          PC=377   R0=268 R1=0 R2=0 R3=0 R4=4088 A=375 B=4092 ACC=0 AR=4088 ZNC=000
@@ -276,11 +276,11 @@ out_log: |
   t=85     uPC=30               PC=396   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=256 ZNC=100
   --- [396] push R0
   t=86     uPC=0(fetch)         PC=397   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=256 ZNC=100
-  t=87     uPC=52(push)         PC=398   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=256 ZNC=100
+  t=87     uPC=49(push)         PC=398   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=256 ZNC=100
   t=88     uPC=1(src_reg)       PC=398   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4092 ACC=0 AR=256 ZNC=100
-  t=89     uPC=53               PC=398   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4088 ACC=0 AR=256 ZNC=100
-  t=90     uPC=54               PC=398   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=4084 ZNC=100
-  t=91     uPC=55               PC=398   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=4084 ZNC=100  | MEM[4084] <- 0
+  t=89     uPC=50               PC=398   R0=0 R1=0 R2=0 R3=0 R4=4088 A=0 B=4088 ACC=0 AR=256 ZNC=100
+  t=90     uPC=51               PC=398   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=4084 ZNC=100
+  t=91     uPC=52               PC=398   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=4084 ZNC=100  | MEM[4084] <- 0
   --- [398] mov [256], R0
   t=92     uPC=0(fetch)         PC=399   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=4084 ZNC=100
   t=93     uPC=28(mov)          PC=400   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=4084 ZNC=100
@@ -291,11 +291,11 @@ out_log: |
   t=98     uPC=30               PC=405   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
   --- [405] push R0
   t=99     uPC=0(fetch)         PC=406   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
-  t=100    uPC=52(push)         PC=407   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
+  t=100    uPC=49(push)         PC=407   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
   t=101    uPC=1(src_reg)       PC=407   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4088 ACC=0 AR=256 ZNC=100
-  t=102    uPC=53               PC=407   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4084 ACC=0 AR=256 ZNC=100
-  t=103    uPC=54               PC=407   R0=0 R1=0 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100
-  t=104    uPC=55               PC=407   R0=0 R1=0 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100  | MEM[4080] <- 0
+  t=102    uPC=50               PC=407   R0=0 R1=0 R2=0 R3=0 R4=4084 A=0 B=4084 ACC=0 AR=256 ZNC=100
+  t=103    uPC=51               PC=407   R0=0 R1=0 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100
+  t=104    uPC=52               PC=407   R0=0 R1=0 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100  | MEM[4080] <- 0
   --- [407] mov [R4 + 12], R0
   t=105    uPC=0(fetch)         PC=408   R0=0 R1=0 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100
   t=106    uPC=28(mov)          PC=409   R0=0 R1=0 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100
@@ -307,13 +307,13 @@ out_log: |
   t=112    uPC=30               PC=414   R0=268 R1=0 R2=0 R3=0 R4=4080 A=268 B=4084 ACC=0 AR=4092 ZNC=000
   --- [414] pop R1
   t=113    uPC=0(fetch)         PC=415   R0=268 R1=0 R2=0 R3=0 R4=4080 A=268 B=4084 ACC=0 AR=4092 ZNC=000
-  t=114    uPC=56(pop)          PC=415   R0=268 R1=0 R2=0 R3=0 R4=4080 A=268 B=4080 ACC=0 AR=4092 ZNC=000
-  t=115    uPC=57               PC=415   R0=268 R1=0 R2=0 R3=0 R4=4080 A=268 B=4080 ACC=0 AR=4080 ZNC=000
-  t=116    uPC=58               PC=415   R0=268 R1=0 R2=0 R3=0 R4=4080 A=0 B=4080 ACC=0 AR=4080 ZNC=000  | MEM[4080] -> 0
-  t=117    uPC=59               PC=415   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
-  t=118    uPC=60               PC=416   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
+  t=114    uPC=53(pop)          PC=415   R0=268 R1=0 R2=0 R3=0 R4=4080 A=268 B=4080 ACC=0 AR=4092 ZNC=000
+  t=115    uPC=54               PC=415   R0=268 R1=0 R2=0 R3=0 R4=4080 A=268 B=4080 ACC=0 AR=4080 ZNC=000
+  t=116    uPC=55               PC=415   R0=268 R1=0 R2=0 R3=0 R4=4080 A=0 B=4080 ACC=0 AR=4080 ZNC=000  | MEM[4080] -> 0
+  t=117    uPC=56               PC=415   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
+  t=118    uPC=57               PC=416   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
   t=119    uPC=21(addr_reg)     PC=416   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
-  t=120    uPC=61               PC=416   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=100
+  t=120    uPC=58               PC=416   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=100
   --- [416] mul #4, R1
   t=121    uPC=0(fetch)         PC=417   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=100
   t=122    uPC=37(mul)          PC=418   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=100
@@ -340,18 +340,18 @@ out_log: |
   t=141    uPC=30               PC=433   R0=84 R1=268 R2=0 R3=0 R4=4084 A=84 B=0 ACC=0 AR=268 ZNC=000
   --- [433] cmp #0, R0
   t=142    uPC=0(fetch)         PC=434   R0=84 R1=268 R2=0 R3=0 R4=4084 A=84 B=0 ACC=0 AR=268 ZNC=000
-  t=143    uPC=49(cmp)          PC=435   R0=84 R1=268 R2=0 R3=0 R4=4084 A=84 B=0 ACC=0 AR=268 ZNC=000
+  t=143    uPC=46(cmp)          PC=435   R0=84 R1=268 R2=0 R3=0 R4=4084 A=84 B=0 ACC=0 AR=268 ZNC=000
   t=144    uPC=2(src_imm)       PC=439   R0=84 R1=268 R2=0 R3=0 R4=4084 A=84 B=0 ACC=0 AR=268 ZNC=000
   t=145    uPC=3                PC=439   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=0 ACC=0 AR=268 ZNC=000
-  t=146    uPC=50               PC=440   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=0 ACC=0 AR=268 ZNC=000
+  t=146    uPC=47               PC=440   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=0 ACC=0 AR=268 ZNC=000
   t=147    uPC=12(dst_reg)      PC=440   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=268 ZNC=000
-  t=148    uPC=51               PC=440   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=268 ZNC=000
+  t=148    uPC=48               PC=440   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=268 ZNC=000
   --- [440] beq #522
   t=149    uPC=0(fetch)         PC=441   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=268 ZNC=000
-  t=150    uPC=64(beq)          PC=442   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=268 ZNC=000
+  t=150    uPC=61(beq)          PC=442   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=268 ZNC=000
   t=151    uPC=2(src_imm)       PC=446   R0=84 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=268 ZNC=000
   t=152    uPC=3                PC=446   R0=84 R1=268 R2=0 R3=0 R4=4084 A=522 B=84 ACC=0 AR=268 ZNC=000
-  t=153    uPC=65               PC=446   R0=84 R1=268 R2=0 R3=0 R4=4084 A=522 B=84 ACC=0 AR=268 ZNC=000
+  t=153    uPC=62               PC=446   R0=84 R1=268 R2=0 R3=0 R4=4084 A=522 B=84 ACC=0 AR=268 ZNC=000
   --- [446] mov [256], R0
   t=154    uPC=0(fetch)         PC=447   R0=84 R1=268 R2=0 R3=0 R4=4084 A=522 B=84 ACC=0 AR=268 ZNC=000
   t=155    uPC=28(mov)          PC=448   R0=84 R1=268 R2=0 R3=0 R4=4084 A=522 B=84 ACC=0 AR=268 ZNC=000
@@ -362,11 +362,11 @@ out_log: |
   t=160    uPC=30               PC=453   R0=0 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=256 ZNC=100
   --- [453] push R0
   t=161    uPC=0(fetch)         PC=454   R0=0 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=256 ZNC=100
-  t=162    uPC=52(push)         PC=455   R0=0 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=256 ZNC=100
+  t=162    uPC=49(push)         PC=455   R0=0 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=256 ZNC=100
   t=163    uPC=1(src_reg)       PC=455   R0=0 R1=268 R2=0 R3=0 R4=4084 A=0 B=84 ACC=0 AR=256 ZNC=100
-  t=164    uPC=53               PC=455   R0=0 R1=268 R2=0 R3=0 R4=4084 A=0 B=4084 ACC=0 AR=256 ZNC=100
-  t=165    uPC=54               PC=455   R0=0 R1=268 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100
-  t=166    uPC=55               PC=455   R0=0 R1=268 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100  | MEM[4080] <- 0
+  t=164    uPC=50               PC=455   R0=0 R1=268 R2=0 R3=0 R4=4084 A=0 B=4084 ACC=0 AR=256 ZNC=100
+  t=165    uPC=51               PC=455   R0=0 R1=268 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100
+  t=166    uPC=52               PC=455   R0=0 R1=268 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100  | MEM[4080] <- 0
   --- [455] mov [R4 + 12], R0
   t=167    uPC=0(fetch)         PC=456   R0=0 R1=268 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100
   t=168    uPC=28(mov)          PC=457   R0=0 R1=268 R2=0 R3=0 R4=4080 A=0 B=4084 ACC=0 AR=4080 ZNC=100
@@ -378,13 +378,13 @@ out_log: |
   t=174    uPC=30               PC=462   R0=268 R1=268 R2=0 R3=0 R4=4080 A=268 B=4084 ACC=0 AR=4092 ZNC=000
   --- [462] pop R1
   t=175    uPC=0(fetch)         PC=463   R0=268 R1=268 R2=0 R3=0 R4=4080 A=268 B=4084 ACC=0 AR=4092 ZNC=000
-  t=176    uPC=56(pop)          PC=463   R0=268 R1=268 R2=0 R3=0 R4=4080 A=268 B=4080 ACC=0 AR=4092 ZNC=000
-  t=177    uPC=57               PC=463   R0=268 R1=268 R2=0 R3=0 R4=4080 A=268 B=4080 ACC=0 AR=4080 ZNC=000
-  t=178    uPC=58               PC=463   R0=268 R1=268 R2=0 R3=0 R4=4080 A=0 B=4080 ACC=0 AR=4080 ZNC=000  | MEM[4080] -> 0
-  t=179    uPC=59               PC=463   R0=268 R1=268 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
-  t=180    uPC=60               PC=464   R0=268 R1=268 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
+  t=176    uPC=53(pop)          PC=463   R0=268 R1=268 R2=0 R3=0 R4=4080 A=268 B=4080 ACC=0 AR=4092 ZNC=000
+  t=177    uPC=54               PC=463   R0=268 R1=268 R2=0 R3=0 R4=4080 A=268 B=4080 ACC=0 AR=4080 ZNC=000
+  t=178    uPC=55               PC=463   R0=268 R1=268 R2=0 R3=0 R4=4080 A=0 B=4080 ACC=0 AR=4080 ZNC=000  | MEM[4080] -> 0
+  t=179    uPC=56               PC=463   R0=268 R1=268 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
+  t=180    uPC=57               PC=464   R0=268 R1=268 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
   t=181    uPC=21(addr_reg)     PC=464   R0=268 R1=268 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=000
-  t=182    uPC=61               PC=464   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=100
+  t=182    uPC=58               PC=464   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=100
   --- [464] mul #4, R1
   t=183    uPC=0(fetch)         PC=465   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=100
   t=184    uPC=37(mul)          PC=466   R0=268 R1=0 R2=0 R3=0 R4=4084 A=0 B=4080 ACC=0 AR=4080 ZNC=100
@@ -449,10 +449,10 @@ out_log: |
   t=236    uPC=30               PC=516   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=4084 ZNC=000  | MEM[4084] <- 1
   --- [516] jmp #398
   t=237    uPC=0(fetch)         PC=517   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=4084 ZNC=000
-  t=238    uPC=62(jmp)          PC=518   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=4084 ZNC=000
+  t=238    uPC=59(jmp)          PC=518   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=4084 ZNC=000
   t=239    uPC=2(src_imm)       PC=522   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=4084 ZNC=000
   t=240    uPC=3                PC=522   R0=1 R1=268 R2=0 R3=0 R4=4084 A=398 B=4084 ACC=0 AR=4084 ZNC=000
-  t=241    uPC=63               PC=398   R0=1 R1=268 R2=0 R3=0 R4=4084 A=398 B=4084 ACC=0 AR=4084 ZNC=000
+  t=241    uPC=60               PC=398   R0=1 R1=268 R2=0 R3=0 R4=4084 A=398 B=4084 ACC=0 AR=4084 ZNC=000
   --- [398] mov [256], R0
   t=242    uPC=0(fetch)         PC=399   R0=1 R1=268 R2=0 R3=0 R4=4084 A=398 B=4084 ACC=0 AR=4084 ZNC=000
   t=243    uPC=28(mov)          PC=400   R0=1 R1=268 R2=0 R3=0 R4=4084 A=398 B=4084 ACC=0 AR=4084 ZNC=000
@@ -463,11 +463,11 @@ out_log: |
   t=248    uPC=30               PC=405   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=256 ZNC=000
   --- [405] push R0
   t=249    uPC=0(fetch)         PC=406   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=256 ZNC=000
-  t=250    uPC=52(push)         PC=407   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=256 ZNC=000
+  t=250    uPC=49(push)         PC=407   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=256 ZNC=000
   t=251    uPC=1(src_reg)       PC=407   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=256 ZNC=000
-  t=252    uPC=53               PC=407   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=256 ZNC=000
-  t=253    uPC=54               PC=407   R0=1 R1=268 R2=0 R3=0 R4=4080 A=1 B=4084 ACC=0 AR=4080 ZNC=000
-  t=254    uPC=55               PC=407   R0=1 R1=268 R2=0 R3=0 R4=4080 A=1 B=4084 ACC=0 AR=4080 ZNC=000  | MEM[4080] <- 1
+  t=252    uPC=50               PC=407   R0=1 R1=268 R2=0 R3=0 R4=4084 A=1 B=4084 ACC=0 AR=256 ZNC=000
+  t=253    uPC=51               PC=407   R0=1 R1=268 R2=0 R3=0 R4=4080 A=1 B=4084 ACC=0 AR=4080 ZNC=000
+  t=254    uPC=52               PC=407   R0=1 R1=268 R2=0 R3=0 R4=4080 A=1 B=4084 ACC=0 AR=4080 ZNC=000  | MEM[4080] <- 1
   --- [407] mov [R4 + 12], R0
   t=255    uPC=0(fetch)         PC=408   R0=1 R1=268 R2=0 R3=0 R4=4080 A=1 B=4084 ACC=0 AR=4080 ZNC=000
   t=256    uPC=28(mov)          PC=409   R0=1 R1=268 R2=0 R3=0 R4=4080 A=1 B=4084 ACC=0 AR=4080 ZNC=000

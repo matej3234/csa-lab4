@@ -62,9 +62,7 @@
 <text x="910.0" y="532.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">Next-address</text>
 <text x="910.0" y="548.0" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="bold">logic</text>
 <polyline points="45,160 58,160" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="41" y="160" font-size="12" text-anchor="end" dominant-baseline="central">IMM</text>
-<polyline points="45,190 58,190" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="41" y="190" font-size="12" text-anchor="end" dominant-baseline="central">A</text>
+<text x="41" y="160" font-size="12" text-anchor="end" dominant-baseline="central">A (DP)</text>
 <polyline points="96,145 138,145" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="200,145 268,145" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="230,145 230,55 36,55 36,130 58,130" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
@@ -78,7 +76,7 @@
 <polyline points="450,165 498,165" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="450,260 498,260" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="580,260 620,260" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="624" y="260" font-size="12" text-anchor="start" dominant-baseline="central">→ DataPath, MUX_PC</text>
+<text x="624" y="260" font-size="12" text-anchor="start" dominant-baseline="central">→ DataPath</text>
 <polyline points="580,178 620,178" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="624" y="178" font-size="12" text-anchor="start" dominant-baseline="central">reg → DataPath</text>
 <polyline points="450,350 498,350" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
@@ -115,8 +113,6 @@
 <text x="716" y="530" font-size="12" text-anchor="end" dominant-baseline="central">C</text>
 <polyline points="720,549 758,549" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="716" y="549" font-size="12" text-anchor="end" dominant-baseline="central">cnt_zero</text>
-<polyline points="720,568 758,568" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="716" y="568" font-size="12" text-anchor="end" dominant-baseline="central">1</text>
 <polyline points="796,540 838,540" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="1060,460 1060,540 982,540" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="910,565 910,590 1000,590" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>

@@ -139,7 +139,7 @@
   режима адресации (как в VAX/m68k).
 - Порядок операндов: `источник, приёмник` (как в m68k): `add [x], R0` значит `R0 = R0 + x`.
 - Ввод-вывод — обычные команды с адресами `0x80` / `0x84`.
-- Арифметика (`add`, `sub`, …) и `mov` выставляют флаги Z и N; `add`/`adc` выставляют C.
+- Арифметика (`add`, `sub`, …) и `mov` выставляют флаги Z и N; `add` выставляет C.
   `cmp` вычитает, выставляет флаги и никуда не пишет результат.
 
 ### Режимы адресации
@@ -176,8 +176,8 @@ poly        = opcode | n (1 byte, 1..7) | (c, x) * n | dst
 | 01 | `mov src, dst` | dst = src | 1 + S + A + 1 |
 | 02 | `push src` | SP −= 4; mem[SP] = src | 1 + S + 3 |
 | 03 | `pop dst` | dst = mem[SP]; SP += 4 | 1 + 4 + A + 1 |
-| 10–15 | `add sub mul div mod adc src, dst` | dst = dst ∘ src (`adc`: + C) | 1 + S + D + 1 |
-| 16 | `cmp src, dst` | флаги по dst − src | 1 + S + D + 1 |
+| 10–14 | `add sub mul div mod src, dst` | dst = dst ∘ src | 1 + S + D + 1 |
+| 15 | `cmp src, dst` | флаги по dst − src | 1 + S + D + 1 |
 | 20 | `jmp addr` | PC = addr | 1 + S + 1 |
 | 21–25 | `beq bne blt bge bcs addr` | переход, если Z / ¬Z / N / ¬N / C | 1 + S + 1 (+1 если переход) |
 | 30 | `call addr` | push PC; PC = addr | 1 + S + 4 |
@@ -245,7 +245,7 @@ python machine.py <code_file> <input_file>
 | B | значение операнда-приёмника | `b_sel` (регистр / MEM), `latch_b` |
 | ACC | сумма для `poly` | `latch_acc` |
 | MUX_L, MUX_R | входы АЛУ: L ∈ {A, B, ACC, PC}, R ∈ {IMM, A, 4} | `l_sel`, `r_sel` |
-| ALU | add, sub, mul, div, mod, adc, pass, IDX (R + L·4), zero | `alu_op` |
+| ALU | add, sub, mul, div, mod, pass, IDX (R + L·4), zero | `alu_op` |
 | Flags | Z, N, C → в CU | `latch_flags` |
 | AR | адрес для памяти: из шины памяти команд (абсолютный адрес) или из АЛУ | `ar_sel`, `latch_ar` |
 | IO decoder | смотрит на AR: `0x80`/`0x84` — устройство, иначе память данных. Только сигналы | `is_io`, `rd_in`, `wr_out` |
@@ -258,7 +258,7 @@ python machine.py <code_file> <input_file>
 
 ![ControlUnit](schema/control_unit.png)
 
-- **PC, MUX_PC**: PC + 1 (прочитан байт), PC + 4 (прочитано слово), IMM, A (для `ret`/переходов).
+- **PC, MUX_PC**: PC + 1 (прочитан байт), PC + 4 (прочитано слово), A (для `ret`, `call` и переходов: адрес перехода уже лежит в A).
 - **Память команд** выдаёт байт или слово по адресу PC на шину IM.
 - **SPEC** — байт режима текущего операнда (режим + номер регистра). **IMM** — 4-байтное число из команды.
   **CNT** — счётчик пар `poly` (с блоками `(−1)` и `(==0)`).
@@ -266,19 +266,19 @@ python machine.py <code_file> <input_file>
   когда байт прочитан) в адрес микропрограммы. Mode map учитывает роль операнда (`role`: источник,
   приёмник, адрес приёмника).
 - **μPC, μRET**: адрес микрокоманды и адрес возврата из общих микропрограмм чтения операндов.
-- **Microcode memory**: 96 микрокоманд по 49 бит.
+- **Microcode memory**: 93 микрокоманды по 48 бит.
 - **Next-address logic**: выбирает следующий μPC (μPC+1, адрес из микрокоманды, условие, opcode map,
   mode map, μRET).
 - **Write-back decode**: сигнал `wr_dst` пишет результат в регистр (если приёмник — регистр) или в память.
 
 ### Микрокод
 
-Формат микрокоманды (младшие биты первыми), 49 бит:
+Формат микрокоманды (младшие биты первыми), 48 бит:
 
 ```text
 im:2 latch_pc:1 pc_sel:2 latch_spec:1 latch_imm:1 latch_cnt:1 cnt_sel:1 rs_sel:1 wr_reg:1
 a_sel:2 latch_a:1 b_sel:1 latch_b:1 latch_acc:1 l_sel:2 r_sel:2 alu:4 latch_flags:1
-ar_sel:1 latch_ar:1 mem_rd:1 mem_wr:1 wr_dst:1 halt:1 next:3 cond:3 inv:1 role:2 addr:8
+ar_sel:1 latch_ar:1 mem_rd:1 mem_wr:1 wr_dst:1 halt:1 next:3 cond:2 inv:1 role:2 addr:8
 ```
 
 Полная таблица микропрограммы (адрес, код, метка, действие) и трассировки команд: [MICROCODE.md](MICROCODE.md).
@@ -292,7 +292,7 @@ fetch:  im=byte, PC+1, next=DISP_OP              ; opcode -> start of "add"
 add:    im=byte, latch_spec, next=DISP_MODE(SRC)  ; operand 1 -> A (via src_* routine)
         im=byte, latch_spec, next=DISP_MODE(DST)  ; operand 2 -> B, its address -> AR
         L=B, R=A, alu=ADD, latch_flags, wr_dst, next=JUMP fetch
-src_abs: im=word, latch_imm, AR <- IM
+src_abs: im=word, AR <- IM
          mem_rd, A <- MEM, next=RET               ; data memory read: 1 tick
 ```
 
