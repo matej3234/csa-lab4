@@ -248,7 +248,7 @@ python machine.py <code_file> <input_file>
 | ALU | add, sub, mul, div, mod, pass, IDX (R + L·4), zero | `alu_op` |
 | Flags | Z, N, C → в CU | `latch_flags` |
 | AR | адрес для памяти: из шины памяти команд (абсолютный адрес) или из АЛУ | `ar_sel`, `latch_ar` |
-| IO decoder | смотрит на AR и сигналы `mem_rd`/`mem_wr` из микрокоманды: `0x80`/`0x84` — включает порт, иначе — память данных (запись в порт не попадает в память). Только сигналы | `is_io`, `rd_in`, `wr_out`, `rd_mem`, `wr_mem` |
+| IO decoder | смотрит на AR, сигнал `mem_rd` из микрокоманды и `wr_mem` из Write-back decode: `0x80`/`0x84` — включает порт, иначе — память данных (запись в порт не попадает в память). Только сигналы | `is_io`, `rd_in`, `wr_out`, `rd_mem`, `wr_mem` |
 | Data memory | 4096 байт, однопортовая, байтовая адресация, слово — 4 байта (little-endian); чтение и запись за 1 такт | `rd_mem`, `wr_mem` (от IO decoder) |
 | MUX_MEM | шина MEM: данные памяти или входного порта | `is_io` |
 
@@ -269,7 +269,7 @@ python machine.py <code_file> <input_file>
 - **Microcode memory**: 93 микрокоманды по 48 бит.
 - **Next-address logic**: выбирает следующий μPC (μPC+1, адрес из микрокоманды, условие, opcode map,
   mode map, μRET).
-- **Write-back decode**: сигнал `wr_dst` пишет результат в регистр (если приёмник — регистр) или в память.
+- **Write-back decode**: получает `wr_dst`, `wr_reg`, `mem_wr` из микрокоманды и SPEC.mode. Выдаёт `wr_reg` (запись в регистр) и `wr_mem` (запись в память): `wr_dst` уходит в регистр, если приёмник — регистр, иначе в память; `wr_reg` и `mem_wr` проходят напрямую (их используют push/pop/call/ret).
 
 ### Микрокод
 
