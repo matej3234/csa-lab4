@@ -12,6 +12,15 @@ from enum import IntEnum
 from isa import Mode, Op
 
 
+class Wr(IntEnum):
+    """Where the result (RES) is written. Write-back decode turns it into wr_reg / wr_mem."""
+
+    NONE = 0
+    REG = 1  # the register chosen by MUX_RS (used for SP)
+    MEM = 2  # data memory at AR (used for the stack)
+    DST = 3  # the destination operand: register or memory, chosen by SPEC.mode
+
+
 class Alu(IntEnum):
     ADD = 0
     SUB = 1
@@ -67,7 +76,6 @@ FIELDS: list[tuple[str, int]] = [
     ("latch_cnt", 1),
     ("cnt_sel", 1),
     ("rs_sel", 1),
-    ("wr_reg", 1),
     ("a_sel", 2),
     ("latch_a", 1),
     ("b_sel", 1),
@@ -80,8 +88,7 @@ FIELDS: list[tuple[str, int]] = [
     ("ar_sel", 1),
     ("latch_ar", 1),
     ("mem_rd", 1),
-    ("mem_wr", 1),
-    ("wr_dst", 1),
+    ("wr", 2),
     ("halt", 1),
     ("next", 3),
     ("cond", 2),
@@ -177,7 +184,7 @@ PROGRAM: list[str | Micro] = [
     "mov",
     operand(Role.SRC),
     operand(Role.ADDR),
-    u(r_sel=R_A, alu=Alu.PASS_R, latch_flags=1, wr_dst=1, **TO_FETCH),
+    u(r_sel=R_A, alu=Alu.PASS_R, latch_flags=1, wr=Wr.DST, **TO_FETCH),
 ]
 for _op, _alu in [
     (Op.ADD, Alu.ADD),
@@ -190,7 +197,7 @@ for _op, _alu in [
         _op.name.lower(),
         operand(Role.SRC),
         operand(Role.DST),
-        u(l_sel=L_B, r_sel=R_A, alu=_alu, latch_flags=1, wr_dst=1, **TO_FETCH),
+        u(l_sel=L_B, r_sel=R_A, alu=_alu, latch_flags=1, wr=Wr.DST, **TO_FETCH),
     ]
 PROGRAM += [
     "cmp",
@@ -200,15 +207,15 @@ PROGRAM += [
     "push",
     operand(Role.SRC),
     u(rs_sel=RS_SP, b_sel=B_REG, latch_b=1),
-    u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.SUB, rs_sel=RS_SP, wr_reg=1, ar_sel=AR_RES, latch_ar=1),
-    u(r_sel=R_A, alu=Alu.PASS_R, mem_wr=1, **TO_FETCH),
+    u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.SUB, rs_sel=RS_SP, wr=Wr.REG, ar_sel=AR_RES, latch_ar=1),
+    u(r_sel=R_A, alu=Alu.PASS_R, wr=Wr.MEM, **TO_FETCH),
     "pop",
     u(rs_sel=RS_SP, b_sel=B_REG, latch_b=1),
     u(l_sel=L_B, alu=Alu.PASS_L, ar_sel=AR_RES, latch_ar=1),
     u(mem_rd=1, a_sel=A_MEM, latch_a=1),
-    u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.ADD, rs_sel=RS_SP, wr_reg=1),
+    u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.ADD, rs_sel=RS_SP, wr=Wr.REG),
     operand(Role.ADDR),
-    u(r_sel=R_A, alu=Alu.PASS_R, latch_flags=1, wr_dst=1, **TO_FETCH),
+    u(r_sel=R_A, alu=Alu.PASS_R, latch_flags=1, wr=Wr.DST, **TO_FETCH),
     "jmp",
     operand(Role.SRC),
     u(pc_sel=PC_A, latch_pc=1, **TO_FETCH),
@@ -231,14 +238,14 @@ PROGRAM += [
     "call",
     operand(Role.SRC),
     u(rs_sel=RS_SP, b_sel=B_REG, latch_b=1),
-    u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.SUB, rs_sel=RS_SP, wr_reg=1, ar_sel=AR_RES, latch_ar=1),
-    u(l_sel=L_PC, alu=Alu.PASS_L, mem_wr=1),
+    u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.SUB, rs_sel=RS_SP, wr=Wr.REG, ar_sel=AR_RES, latch_ar=1),
+    u(l_sel=L_PC, alu=Alu.PASS_L, wr=Wr.MEM),
     u(pc_sel=PC_A, latch_pc=1, **TO_FETCH),
     "ret",
     u(rs_sel=RS_SP, b_sel=B_REG, latch_b=1),
     u(l_sel=L_B, alu=Alu.PASS_L, ar_sel=AR_RES, latch_ar=1),
     u(mem_rd=1, a_sel=A_MEM, latch_a=1),
-    u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.ADD, rs_sel=RS_SP, wr_reg=1, pc_sel=PC_A, latch_pc=1, **TO_FETCH),
+    u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.ADD, rs_sel=RS_SP, wr=Wr.REG, pc_sel=PC_A, latch_pc=1, **TO_FETCH),
     "halt",
     u(halt=1),
     "poly",
@@ -249,7 +256,7 @@ PROGRAM += [
     u(l_sel=L_B, r_sel=R_A, alu=Alu.MUL, a_sel=A_RES, latch_a=1, latch_cnt=1, cnt_sel=CNT_DEC),
     u(l_sel=L_ACC, r_sel=R_A, alu=Alu.ADD, latch_acc=1, next=Next.IF, cond=Cond.CNT_ZERO, inv=1, addr="poly_loop"),
     operand(Role.ADDR),
-    u(l_sel=L_ACC, alu=Alu.PASS_L, latch_flags=1, wr_dst=1, **TO_FETCH),
+    u(l_sel=L_ACC, alu=Alu.PASS_L, latch_flags=1, wr=Wr.DST, **TO_FETCH),
 ]
 
 
