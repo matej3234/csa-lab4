@@ -248,8 +248,8 @@ python machine.py <code_file> <input_file>
 | ALU | add, sub, mul, div, mod, pass, IDX (R + L·4), zero | `alu_op` |
 | Flags | Z, N, C → в CU | `latch_flags` |
 | AR | адрес для памяти: из шины памяти команд (абсолютный адрес) или из АЛУ | `ar_sel`, `latch_ar` |
-| IO decoder | смотрит на AR, сигнал `mem_rd` из микрокоманды и `wr_mem` из Write-back decode: `0x80`/`0x84` — включает порт, иначе — память данных (запись в порт не попадает в память). Только сигналы | `is_io`, `rd_in`, `wr_out`, `rd_mem`, `wr_mem` |
-| Data memory | 4096 байт, однопортовая, байтовая адресация, слово — 4 байта (little-endian); чтение и запись за 1 такт | `rd_mem`, `wr_mem` (от IO decoder) |
+| IO decoder | смотрит на AR, сигнал `mem_rd` из микрокоманды и `wr_mem` из Write-back decode: `0x80`/`0x84` — включает порт, иначе — память данных (запись в порт не попадает в память). Только сигналы | `is_io`, `rd_in`, `wr_out`, `ram_rd`, `ram_wr` |
+| Data memory | 4096 байт, однопортовая, байтовая адресация, слово — 4 байта (little-endian); чтение и запись за 1 такт | `ram_rd`, `ram_wr` (от IO decoder) |
 | MUX_MEM | шина MEM: данные памяти или входного порта | `is_io` |
 
 Результат АЛУ (шина RES) идёт в регистры, A, ACC, AR, в память данных (данные для записи) и в выходной порт.
