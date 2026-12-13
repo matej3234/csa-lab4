@@ -25,8 +25,7 @@ class Op(IntEnum):
     MUL = 0x12
     DIV = 0x13
     MOD = 0x14
-    ADC = 0x15
-    CMP = 0x16
+    CMP = 0x15
     JMP = 0x20
     BEQ = 0x21
     BNE = 0x22

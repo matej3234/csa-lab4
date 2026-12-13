@@ -18,11 +18,10 @@ class Alu(IntEnum):
     MUL = 2
     DIV = 3
     MOD = 4
-    ADC = 5
-    PASS_L = 6
-    PASS_R = 7
-    IDX = 8  # R + L*4 (array element address)
-    ZERO = 9
+    PASS_L = 5
+    PASS_R = 6
+    IDX = 7  # R + L*4 (array element address)
+    ZERO = 8
 
 
 class Next(IntEnum):
@@ -39,7 +38,6 @@ class Cond(IntEnum):
     N = 1
     C = 2
     CNT_ZERO = 3
-    ONE = 4
 
 
 class Role(IntEnum):
@@ -53,7 +51,7 @@ A_REG, A_MEM, A_RES = 0, 1, 2
 B_REG, B_MEM = 0, 1
 L_A, L_B, L_ACC, L_PC = 0, 1, 2, 3
 R_IMM, R_A, R_FOUR = 0, 1, 2
-PC_INC1, PC_INC4, PC_IMM, PC_A = 0, 1, 2, 3
+PC_INC1, PC_INC4, PC_A = 0, 1, 2
 AR_IM, AR_RES = 0, 1
 CNT_IM, CNT_DEC = 0, 1
 RS_SPEC, RS_SP = 0, 1
@@ -86,7 +84,7 @@ FIELDS: list[tuple[str, int]] = [
     ("wr_dst", 1),
     ("halt", 1),
     ("next", 3),
-    ("cond", 3),
+    ("cond", 2),
     ("inv", 1),
     ("role", 2),
     ("addr", 8),
@@ -98,7 +96,6 @@ for _name, _width in FIELDS:
     SHIFT[_name] = _pos
     _pos += _width
 WIDTH = dict(FIELDS)
-MICROWORD_BITS = _pos
 
 
 def field(word: int, name: str) -> int:
@@ -139,7 +136,7 @@ PROGRAM: list[str | Micro] = [
     u(FETCH_WORD, latch_imm=1),
     u(r_sel=R_IMM, alu=Alu.PASS_R, a_sel=A_RES, latch_a=1, **BACK),
     "src_abs",
-    u(FETCH_WORD, latch_imm=1, ar_sel=AR_IM, latch_ar=1),
+    u(FETCH_WORD, ar_sel=AR_IM, latch_ar=1),
     u(mem_rd=1, a_sel=A_MEM, latch_a=1, **BACK),
     "src_off",
     u(FETCH_WORD, latch_imm=1, rs_sel=RS_SPEC, a_sel=A_REG, latch_a=1),
@@ -153,7 +150,7 @@ PROGRAM: list[str | Micro] = [
     "dst_reg",
     u(rs_sel=RS_SPEC, b_sel=B_REG, latch_b=1, **BACK),
     "dst_abs",
-    u(FETCH_WORD, latch_imm=1, ar_sel=AR_IM, latch_ar=1),
+    u(FETCH_WORD, ar_sel=AR_IM, latch_ar=1),
     u(mem_rd=1, b_sel=B_MEM, latch_b=1, **BACK),
     "dst_off",
     u(FETCH_WORD, latch_imm=1, rs_sel=RS_SPEC, b_sel=B_REG, latch_b=1),
@@ -167,7 +164,7 @@ PROGRAM: list[str | Micro] = [
     "addr_reg",
     u(**BACK),
     "addr_abs",
-    u(FETCH_WORD, latch_imm=1, ar_sel=AR_IM, latch_ar=1, **BACK),
+    u(FETCH_WORD, ar_sel=AR_IM, latch_ar=1, **BACK),
     "addr_off",
     u(FETCH_WORD, latch_imm=1, rs_sel=RS_SPEC, b_sel=B_REG, latch_b=1),
     u(l_sel=L_B, r_sel=R_IMM, alu=Alu.ADD, ar_sel=AR_RES, latch_ar=1, **BACK),
@@ -188,7 +185,6 @@ for _op, _alu in [
     (Op.MUL, Alu.MUL),
     (Op.DIV, Alu.DIV),
     (Op.MOD, Alu.MOD),
-    (Op.ADC, Alu.ADC),
 ]:
     PROGRAM += [
         _op.name.lower(),

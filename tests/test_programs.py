@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from isa import PORT_OUT, Instr, Op, imm, mem, off, reg
 from machine import simulate
 from translator import translate
 
@@ -37,3 +38,36 @@ def test_program(name: str, stdin: str, expected: str) -> None:
     code, data, _ = translate((EXAMPLES / f"{name}.lisp").read_text(encoding="utf-8"))
     output, _, _ = simulate(code, data, stdin)
     assert output == expected
+
+
+def run_machine_code(program: list[Instr]) -> str:
+    """Run hand-written instructions (no translator) and return the output."""
+    code = b"".join(instr.encode({}) for instr in program)
+    output, _, _ = simulate(code, b"", "")
+    return output
+
+
+def test_memory_destinations() -> None:
+    """ABS and OFF operands as destinations: the translator never emits these, so test them directly."""
+    out = mem(PORT_OUT)
+    program = [
+        Instr(Op.MOV, [imm(64), mem(256)]),  # addr_abs
+        Instr(Op.ADD, [imm(1), mem(256)]),  # dst_abs: [256] = 65 'A'
+        Instr(Op.MOV, [imm(256), reg(1)]),
+        Instr(Op.MOV, [imm(1), off(1, 4)]),  # addr_off: [260] = 1
+        Instr(Op.ADD, [mem(256), off(1, 4)]),  # dst_off: [260] = 66 'B'
+        Instr(Op.MOV, [mem(256), out]),
+        Instr(Op.MOV, [off(1, 4), out]),
+        Instr(Op.HALT, []),
+    ]
+    assert run_machine_code(program) == "AB"
+
+
+def test_immediate_destination_halts() -> None:
+    """A destination cannot be an immediate value: the mode map sends it to bad_operand (HALT)."""
+    program = [
+        Instr(Op.MOV, [imm(ord("X")), mem(PORT_OUT)]),
+        Instr(Op.ADD, [reg(0), imm(5)]),
+        Instr(Op.MOV, [imm(ord("Y")), mem(PORT_OUT)]),
+    ]
+    assert run_machine_code(program) == "X"
