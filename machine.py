@@ -194,7 +194,7 @@ class ControlUnit:
             upc_next = self.upc + 1
         # --- latch everything (end of tick)
         if f("latch_a"):
-            dp.a = [reg_out, mem_bus, res][f("a_sel")]
+            dp.a = [reg_out, mem_bus, res, im][f("a_sel")]
         if f("latch_b"):
             dp.b = [reg_out, mem_bus][f("b_sel")]
         if f("latch_acc"):

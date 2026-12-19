@@ -56,7 +56,7 @@ class Role(IntEnum):
 
 
 # mux input numbers (must match the schema)
-A_REG, A_MEM, A_RES = 0, 1, 2
+A_REG, A_MEM, A_RES, A_IM = 0, 1, 2, 3
 B_REG, B_MEM = 0, 1
 L_A, L_B, L_ACC, L_PC = 0, 1, 2, 3
 R_IMM, R_A, R_FOUR = 0, 1, 2
@@ -140,8 +140,7 @@ PROGRAM: list[str | Micro] = [
     "src_reg",
     u(rs_sel=RS_SPEC, a_sel=A_REG, latch_a=1, **BACK),
     "src_imm",
-    u(FETCH_WORD, latch_imm=1),
-    u(r_sel=R_IMM, alu=Alu.PASS_R, a_sel=A_RES, latch_a=1, **BACK),
+    u(FETCH_WORD, a_sel=A_IM, latch_a=1, **BACK),
     "src_abs",
     u(FETCH_WORD, ar_sel=AR_IM, latch_ar=1),
     u(mem_rd=1, a_sel=A_MEM, latch_a=1, **BACK),
@@ -184,7 +183,7 @@ PROGRAM: list[str | Micro] = [
     "mov",
     operand(Role.SRC),
     operand(Role.ADDR),
-    u(r_sel=R_A, alu=Alu.PASS_R, latch_flags=1, wr=Wr.DST, **TO_FETCH),
+    u(r_sel=R_A, alu=Alu.PASS_R, wr=Wr.DST, **TO_FETCH),
 ]
 for _op, _alu in [
     (Op.ADD, Alu.ADD),
@@ -215,7 +214,7 @@ PROGRAM += [
     u(mem_rd=1, a_sel=A_MEM, latch_a=1),
     u(l_sel=L_B, r_sel=R_FOUR, alu=Alu.ADD, rs_sel=RS_SP, wr=Wr.REG),
     operand(Role.ADDR),
-    u(r_sel=R_A, alu=Alu.PASS_R, latch_flags=1, wr=Wr.DST, **TO_FETCH),
+    u(r_sel=R_A, alu=Alu.PASS_R, wr=Wr.DST, **TO_FETCH),
     "jmp",
     operand(Role.SRC),
     u(pc_sel=PC_A, latch_pc=1, **TO_FETCH),
