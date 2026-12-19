@@ -80,10 +80,12 @@
 <polyline points="184,185 228,185" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="340,150 428,150" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="355,150 355,290 428,290" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<polyline points="405,185 428,185" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="401" y="185" font-size="10" text-anchor="end" dominant-baseline="central">MEM bus</text>
-<polyline points="405,210 428,210" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
-<text x="401" y="210" font-size="10" text-anchor="end" dominant-baseline="central">RES bus</text>
+<polyline points="405,172 428,172" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="401" y="172" font-size="10" text-anchor="end" dominant-baseline="central">MEM bus</text>
+<polyline points="405,194 428,194" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="401" y="194" font-size="10" text-anchor="end" dominant-baseline="central">RES bus</text>
+<polyline points="405,216 428,216" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="401" y="216" font-size="10" text-anchor="end" dominant-baseline="central">IM bus</text>
 <polyline points="466,165 528,165" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="405,320 428,320" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="401" y="320" font-size="12" text-anchor="end" dominant-baseline="central">MEM bus</text>
@@ -101,7 +103,8 @@
 <polyline points="736,155 798,155" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="736,357 798,357" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <polyline points="890,240 930,240" fill="none" stroke="#000" stroke-width="1.2"/>
-<polyline points="930,240 930,140 978,140" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="890,200 910,200 910,140 978,140" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="944" y="129" font-size="10" text-anchor="middle" dominant-baseline="central">Z N C</text>
 <polyline points="1100,140 1120,140" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
 <text x="1124" y="140" font-size="12" text-anchor="start" dominant-baseline="central">to CU</text>
 <polyline points="620,165 620,40 1120,40" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
@@ -123,7 +126,6 @@
 <text x="724" y="545" font-size="12" text-anchor="start" dominant-baseline="central">MEM bus</text>
 <circle cx="355" cy="150" r="3" fill="#000"/>
 <circle cx="650" cy="165" r="3" fill="#000"/>
-<circle cx="930" cy="240" r="3" fill="#000"/>
 <circle cx="620" cy="165" r="3" fill="#000"/>
 <circle cx="285" cy="460" r="3" fill="#000"/>
 <circle cx="560" cy="460" r="3" fill="#000"/>
