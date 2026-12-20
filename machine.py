@@ -163,7 +163,7 @@ class ControlUnit:
         left = [dp.a, dp.b, dp.acc, self.pc][f("l_sel")]
         right = [self.imm, dp.a, 4][f("r_sel")]
         res, z, n, c = alu(f("alu"), left, right)
-        # --- write-back decoder: wr_dst goes to a register or to memory, by SPEC.mode
+        # --- write-back decoder: wr = none / reg / mem / dst (dst: register or memory, by SPEC.mode)
         dst_is_reg = (self.spec >> 5) == Mode.REG
         wr = f("wr")
         wr_reg = wr == Wr.REG or (wr == Wr.DST and dst_is_reg)
