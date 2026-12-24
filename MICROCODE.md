@@ -38,6 +38,8 @@ How to read the actions:
 | 31 | `ret` | ret @ 50 |
 | 40 | `poly` | poly @ 55 |
 
+Any other opcode is illegal: the opcode map sends it to `bad_operand` @ 1A (halt).
+
 ## Table 2: mode map (operand mode + role → routine)
 
 | Mode | SRC (value → A) | DST (value → B, address → AR) | ADDR (address → AR) |
@@ -47,6 +49,8 @@ How to read the actions:
 | ABS | src_abs @ 03 | dst_abs @ 0C | addr_abs @ 15 |
 | OFF | src_off @ 05 | dst_off @ 0E | addr_off @ 16 |
 | IDX | src_idx @ 08 | dst_idx @ 11 | addr_idx @ 18 |
+
+Modes 5–7 are undefined: the mode map sends them to `bad_operand` @ 1A (halt).
 
 ## Table 3: the microprogram
 

@@ -284,8 +284,11 @@ def assemble() -> tuple[list[int], dict[str, int], list[str]]:
 MICROCODE, LABELS, LABEL_AT = assemble()
 
 # ROMs used by the sequencer for dispatch
-OPCODE_MAP: dict[int, int] = {int(op): LABELS[op.name.lower()] for op in Op}
-MODE_MAP: dict[tuple[int, int], int] = {}
+# Every possible input has an entry, like a real ROM: unused opcodes and modes 5..7 go to bad_operand (halt).
+OPCODE_MAP: dict[int, int] = dict.fromkeys(range(256), LABELS["bad_operand"])
+for _op in Op:
+    OPCODE_MAP[int(_op)] = LABELS[_op.name.lower()]
+MODE_MAP: dict[tuple[int, int], int] = {(m, r): LABELS["bad_operand"] for m in range(8) for r in range(4)}
 for _m in Mode:
     for _r, _prefix in [(Role.SRC, "src"), (Role.DST, "dst"), (Role.ADDR, "addr")]:
         _label = f"{_prefix}_{_m.name.lower()}"

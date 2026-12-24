@@ -39,6 +39,10 @@ class HaltedError(Exception):
     pass
 
 
+class MemoryFaultError(Exception):
+    """A data memory access to an unaligned or nonexistent address: the simulation stops."""
+
+
 # ---------------------------------------------------------------- memory and IO
 
 
@@ -50,7 +54,8 @@ class DataMemory:
 
     def access(self, addr: int, write: bool, data: int) -> tuple[int, str]:
         """Read or write one word. Returns (value on the bus, note for the log)."""
-        assert addr % 4 == 0 and 0 <= addr < len(self.cells), f"bad address {addr}"
+        if addr % 4 != 0 or not 0 <= addr <= len(self.cells) - 4:
+            raise MemoryFaultError(f"bad address {addr}")
         if write:
             self.cells[addr : addr + 4] = (data & WORD_MASK).to_bytes(4, "little")
             return data, f"MEM[{addr}] <- {data}"
@@ -139,9 +144,11 @@ class ControlUnit:
     note: str = ""
 
     def im_bus(self, size: int) -> int:
+        """Instruction memory read at PC. Cells after the program are empty (0 = halt)."""
+        raw = self.code[self.pc : self.pc + size].ljust(size, b"\0")
         if size == 1:
-            return self.code[self.pc]
-        return to_signed(int.from_bytes(self.code[self.pc : self.pc + 4], "little"))
+            return raw[0]
+        return to_signed(int.from_bytes(raw, "little"))
 
     def tick(self) -> None:  # noqa: C901, PLR0912, PLR0915 -- one tick of the whole schema
         """One clock tick: combinational part (buses, muxes, ALU), then all latches at once."""
@@ -261,6 +268,8 @@ def simulate(
         stop = "halt"
     except EndOfInputError:
         stop = "end of input"
+    except MemoryFaultError as fault:
+        stop = str(fault)
     output = "".join(chr(ch) for ch in io.out)
     stats = {
         "ticks": cu.tick_no,

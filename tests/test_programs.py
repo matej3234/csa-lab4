@@ -88,3 +88,18 @@ def test_data_must_fit_in_memory() -> None:
 def test_unterminated_string() -> None:
     with pytest.raises(SyntaxError, match="unterminated string"):
         translate('(write-char "abc)')
+
+
+@pytest.mark.parametrize(
+    ("code", "stop"),
+    [
+        (bytes([0x77]), "stop: halt"),  # unknown opcode -> opcode map sends it to bad_operand (halt)
+        (bytes([0x01, 0xE0, 0x00]), "stop: halt"),  # undefined mode 7
+        (bytes([0x01, 0x04, 0x00]), "stop: halt"),  # no halt at the end: empty instruction memory reads as 0 (halt)
+        (bytes([0x01, 0x40, 0x01, 0x01, 0, 0, 0x00, 0x00]), "stop: bad address 257"),  # unaligned data address
+        (bytes([0x01, 0x40, 0x00, 0x10, 0, 0, 0x00, 0x00]), "stop: bad address 4096"),  # outside data memory
+    ],
+)
+def test_bad_machine_code_stops_cleanly(code: bytes, stop: str) -> None:
+    _, log, _ = simulate(code, bytes(256), "")
+    assert log[-1].startswith(stop)

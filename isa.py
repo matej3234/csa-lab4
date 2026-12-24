@@ -143,8 +143,15 @@ class Instr:
         return bytes(out)
 
 
+OPCODES = {int(o) for o in Op}
+MODES = {int(m) for m in Mode}
+
+
 def decode(code: bytes, pc: int) -> tuple[str, int]:
     """Disassemble one instruction at pc. Returns (text, size). Used by logs."""
+    code = code + bytes(16)  # cells after the program read as 0 (halt)
+    if code[pc] not in OPCODES:
+        return f"??? (unknown opcode {code[pc]:02X})", 1
     op = Op(code[pc])
     p = pc + 1
     parts: list[str] = []
@@ -158,6 +165,9 @@ def decode(code: bytes, pc: int) -> tuple[str, int]:
     for _ in range(count):
         spec = code[p]
         p += 1
+        if spec >> 5 not in MODES:
+            parts.append(f"??? (mode {spec >> 5})")
+            break
         m, r = Mode(spec >> 5), (spec >> 2) & 7
         v = 0
         if m != Mode.REG:
