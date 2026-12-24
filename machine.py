@@ -240,6 +240,7 @@ def simulate(
     log_limit: int = 0,
 ) -> tuple[str, list[str], dict[str, int]]:
     """Run until halt / end of input / tick limit. Returns (output, log lines, stats)."""
+    assert len(data) < DATA_MEM_SIZE, "data image does not fit in data memory"
     memory = bytearray(DATA_MEM_SIZE)
     memory[: len(data)] = data
     io = IO([ord(ch) for ch in inp])

@@ -22,6 +22,7 @@
 (defarray xs 66)
 
 (set n (read-num))
+(if (> n 64) (set n 64) 0)            ; xs holds at most 64 values (+ 2 zeros)
 (set i 0)
 (loop (< i n)
   (aset xs (+ i 2) (read-num))

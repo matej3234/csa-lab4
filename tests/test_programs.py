@@ -30,6 +30,13 @@ CASES = [
     ("add64", "123456789abcdef0\n0fedcba987654321\n", "2222222222222211\n"),
     ("sort", "5\n3\n-9\n42\n1\n0\n", "-9 1 3 5 42 \n"),
     ("cat", "abc\nline two\n", "abc\nline two\n"),
+    # buffers are bounded: extra input is read but not stored past the end of the array
+    (
+        "hello_user_name",
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n",
+        "What is your name?\nHello, AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA!\n",
+    ),
+    ("sort", "".join(f"{k}\n" for k in range(70, 0, -1)) + "0\n", " ".join(str(k) for k in range(7, 71)) + " \n"),
 ]
 
 
@@ -71,3 +78,13 @@ def test_immediate_destination_halts() -> None:
         Instr(Op.MOV, [imm(ord("Y")), mem(PORT_OUT)]),
     ]
     assert run_machine_code(program) == "X"
+
+
+def test_data_must_fit_in_memory() -> None:
+    with pytest.raises(ValueError, match="does not fit"):
+        translate("(defarray big 2000) (aset big 0 1)")
+
+
+def test_unterminated_string() -> None:
+    with pytest.raises(SyntaxError, match="unterminated string"):
+        translate('(write-char "abc)')

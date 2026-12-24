@@ -7,12 +7,13 @@
 
 (defarray name 32)
 
-(define (read-line buf)
+(define (read-line buf)            ; keeps at most 31 characters + the final 0
   (set rl-i 0)
   (set rl-c (read-char))
   (loop (!= rl-c 10)
-    (aset buf rl-i rl-c)
-    (set rl-i (+ rl-i 1))
+    (if (< rl-i 31)
+        (begin (aset buf rl-i rl-c) (set rl-i (+ rl-i 1)))
+        0)
     (set rl-c (read-char)))
   (aset buf rl-i 0))
 

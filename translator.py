@@ -43,6 +43,23 @@ Expr = int | str | Str | list["Expr"]
 ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\", "0": "\0"}
 
 
+def read_string(src: str, i: int) -> tuple[Str, int]:
+    """Read a string literal starting after the opening quote; return it and the index after the closing quote."""
+    text = ""
+    while i < len(src) and src[i] != '"':
+        if src[i] == "\\":
+            i += 1
+            if i >= len(src) or src[i] not in ESCAPES:
+                raise SyntaxError("bad escape in string")
+            text += ESCAPES[src[i]]
+        else:
+            text += src[i]
+        i += 1
+    if i >= len(src):
+        raise SyntaxError("unterminated string")
+    return Str(text), i + 1
+
+
 def tokenize(src: str) -> list[str | Str]:
     tokens: list[str | Str] = []
     i = 0
@@ -57,17 +74,8 @@ def tokenize(src: str) -> list[str | Str]:
             tokens.append(c)
             i += 1
         elif c == '"':
-            i += 1
-            text = ""
-            while src[i] != '"':
-                if src[i] == "\\":
-                    i += 1
-                    text += ESCAPES[src[i]]
-                else:
-                    text += src[i]
-                i += 1
-            i += 1
-            tokens.append(Str(text))
+            s, i = read_string(src, i + 1)
+            tokens.append(s)
         else:
             j = i
             while j < len(src) and not src[j].isspace() and src[j] not in '();"':
@@ -449,6 +457,8 @@ def translate(src: str) -> tuple[bytes, bytes, str]:
     t.program(parse(src))
     code, lst = t.assemble()
     data, dlst = t.data_image()
+    if len(data) >= DATA_MEM_SIZE:
+        raise ValueError(f"static data ({len(data)} bytes) does not fit in data memory ({DATA_MEM_SIZE} bytes)")
     listing = "\n".join(["; instruction memory", *lst, "", "; data memory", *dlst]) + "\n"
     return code, data, listing
 

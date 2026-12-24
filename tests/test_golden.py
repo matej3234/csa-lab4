@@ -46,3 +46,11 @@ def test_golden(path: Path) -> None:
         return
     for key, value in actual.items():
         assert value == case[key], f"{path.stem}: {key} differs"
+
+
+@pytest.mark.parametrize("path", sorted(GOLDEN.glob("*.yml")), ids=lambda p: p.stem)
+def test_golden_source_matches_example(path: Path) -> None:
+    """The program in each golden file is the same as examples/<name>.lisp."""
+    case = yaml.safe_load(path.read_text(encoding="utf-8"))
+    example = path.parent.parent.parent / "examples" / f"{path.stem}.lisp"
+    assert case["in_source"] == example.read_text(encoding="utf-8")

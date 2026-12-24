@@ -16,14 +16,15 @@
     (set rn-c (read-char)))
   (* rn-n rn-sign))
 
-; numbers one per line, the list ends with 0 (like a cstr)
+; numbers one per line, the list ends with 0 (like a cstr); at most 64 are kept
 (defarray nums 64)
 
 (set n 0)
 (set x (read-num))
 (loop (!= x 0)
-  (aset nums n x)
-  (set n (+ n 1))
+  (if (< n 64)
+      (begin (aset nums n x) (set n (+ n 1)))
+      0)
   (set x (read-num)))
 
 ; bubble sort
